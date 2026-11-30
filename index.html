@@ -1,713 +1,405 @@
-
 <!doctype html>
 <html lang="ckb" dir="rtl">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#071d1a">
+<meta name="theme-color" content="#1a1d29">
+<meta name="color-scheme" content="dark">
 <meta name="description" content="ئەپی حساباتی مانگانە">
-<title>حساباتی مانگانە</title>
+<title>ژمێریار</title>
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icons/icon-192.png">
 <link rel="apple-touch-icon" href="icons/icon-192.png">
-
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Kufi+Arabic:wght@500;700;800&family=Noto+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Noto+Sans+Arabic:wght@400;500;600;700;800&display=swap');
-
-:root{
- --bg:#061815;
- --panel:#0e2622;
- --card:#14352f;
- --line:#244d45;
- --gold:#e6c477;
- --gold-glow:rgba(230,196,119,.25);
- --mint:#9bd8c0;
- --text:#f4f5ef;
- --muted:#9eb5ac;
- --red:#ff8585;
- --shadow:0 20px 45px rgba(0,0,0,.28);
- --soft:#091e1b;
- --nav:rgba(13,40,35,.9);
-}
-
+:root,body[data-theme="black"]{--bg:#1a1d29;--surface:#232838;--surface2:#2c3246;--line:#3b4259;--gold:#f7c948;--gold2:#e8a62a;--ink:#2a1e04;--text:#f6f3ea;--muted:#9ea5b8;--danger:#ff9087}
+body[data-theme="blue"]{--bg:#101c2d;--surface:#182a41;--surface2:#203752;--line:#36526f;--gold:#8fcdf1;--gold2:#58a9de;--ink:#0a2136}
+body[data-theme="purple"]{--bg:#1b1730;--surface:#262140;--surface2:#312a50;--line:#4a4372;--gold:#f0c46c;--gold2:#d9a043;--ink:#2b1d05}
+body[data-theme="green"]{--bg:#0f2022;--surface:#16302f;--surface2:#1e3d3b;--line:#33595a;--gold:#e9d17c;--gold2:#c8a84a;--ink:#16240f}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{
- margin:0;
- background:
- radial-gradient(circle at 85% -5%,#1c5447 0,transparent 40%),
- radial-gradient(circle at 10% 90%,#113830 0,transparent 40%),var(--bg);
- color:var(--text);
- font-family:"Noto Sans Arabic",Tahoma,sans-serif;
- min-height:100vh;
- transition:background .35s,color .35s;
- overflow-x:hidden;
-}
-button,input,select{font:inherit}
+html{scroll-behavior:smooth;color-scheme:dark}
+body{margin:0;min-height:100dvh;color:var(--text);font:400 14px/1.6 "Noto Sans Arabic",Tahoma,sans-serif;overflow-x:hidden;
+background:radial-gradient(ellipse at 50% -10%,color-mix(in srgb,var(--gold) 14%,transparent),transparent 50%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.04' stroke-width='1.2'%3E%3Crect x='24' y='24' width='40' height='40'/%3E%3Crect x='24' y='24' width='40' height='40' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='10'/%3E%3C/g%3E%3C/svg%3E"),var(--bg)}
+h1,h2,h3,.big,.stat strong,.amt,.amount{font-family:"Noto Kufi Arabic","Noto Sans Arabic",sans-serif}
+h1,h2,h3{margin:0}
+button,input,select{font:inherit;color:inherit}
 button{cursor:pointer}
-.app{max-width:1100px;margin:auto;padding:22px 18px 65px}
-
-/* Themes */
-body[data-theme="orange"]{
- --bg:#1f1109;--panel:#301c11;--card:#422716;--line:#6b3f23;
- --gold:#ff9b45;--gold-glow:rgba(255,155,69,.25);--mint:#ffd0a3;
- --muted:#cfaea0;--soft:#26160d;--nav:rgba(48,29,18,.9)
-}
-body[data-theme="black"]{
- --bg:#080808;--panel:#141414;--card:#1f1f1f;--line:#363636;
- --gold:#f0f0f0;--gold-glow:rgba(240,240,240,.2);--mint:#c5c5c5;
- --muted:#9e9e9e;--soft:#0f0f0f;--nav:rgba(23,23,23,.9)
-}
-body[data-theme="blue"]{
- --bg:#061324;--panel:#0e2138;--card:#15304d;--line:#254c73;
- --gold:#6ec1ff;--gold-glow:rgba(110,193,255,.25);--mint:#a9d9ff;
- --muted:#a3bbd1;--soft:#091a2e;--nav:rgba(16,36,60,.9)
-}
-body[data-theme="purple"]{
- --bg:#150b21;--panel:#241536;--card:#331f47;--line:#543670;
- --gold:#d19eff;--gold-glow:rgba(209,158,255,.25);--mint:#e0c4ff;
- --muted:#bfa9cc;--soft:#1d102b;--nav:rgba(41,24,58,.9)
-}
-body[data-theme="pink"]{
- --bg:#210c17;--panel:#331726;--card:#452134;--line:#6e3d55;
- --gold:#ff96bf;--gold-glow:rgba(255,150,191,.25);--mint:#ffc5dc;
- --muted:#d4aebf;--soft:#29111d;--nav:rgba(57,27,43,.9)
-}
-body[data-theme="red"]{
- --bg:#1f0b0b;--panel:#331515;--card:#451c1c;--line:#6b3232;
- --gold:#ff8282;--gold-glow:rgba(255,130,130,.25);--mint:#ffc0b5;
- --muted:#d4a3a3;--soft:#260f0f;--nav:rgba(55,24,24,.9)
-}
-body[data-theme="teal"]{
- --bg:#05191c;--panel:#0e2b2f;--card:#143c42;--line:#245b63;
- --gold:#6be0d4;--gold-glow:rgba(107,224,212,.25);--mint:#a8eee4;
- --muted:#a3c4c4;--soft:#082124;--nav:rgba(16,48,52,.9)
-}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+::selection{background:var(--gold);color:var(--ink)}
 
 /* Splash */
-.splash{
- position:fixed;inset:0;z-index:30;
- background:radial-gradient(circle at 50% 35%,#1d5145,#061815 70%);
- display:grid;place-items:center;
- transition:opacity .55s ease,visibility .55s ease
-}
+.splash{position:fixed;inset:0;z-index:50;display:grid;place-items:center;padding:24px;transition:opacity .6s,visibility .6s;
+background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--gold) 18%,transparent),transparent 60%),url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='88' height='88'%3E%3Cg fill='none' stroke='%23fff' stroke-opacity='.05' stroke-width='1.2'%3E%3Crect x='24' y='24' width='40' height='40'/%3E%3Crect x='24' y='24' width='40' height='40' transform='rotate(45 44 44)'/%3E%3Ccircle cx='44' cy='44' r='10'/%3E%3C/g%3E%3C/svg%3E"),var(--bg)}
 .splash.hide{opacity:0;visibility:hidden}
-.splash-inner{text-align:center;animation:rise .9s cubic-bezier(.16,1,.3,1) both}
-.splash-logo{
- width:96px;height:96px;border:1px solid rgba(230,196,119,.5);
- border-radius:28px;display:grid;place-items:center;
- margin:0 auto 22px;background:linear-gradient(145deg,#1c5145,#0b2924);
- box-shadow:0 20px 55px rgba(0,0,0,.5)
-}
-.splash-logo svg{width:54px}
-.splash h1{font-size:26px;margin:0;color:var(--gold)}
-.splash p{color:#bfd0c7;font-size:13px;margin-top:8px}
-.loader{height:3px;width:120px;background:#ffffff20;border-radius:5px;margin:26px auto;overflow:hidden}
-.loader:after{
- content:"";display:block;height:100%;width:45%;
- background:var(--gold);border-radius:5px;
- animation:load 1.2s infinite ease-in-out
-}
+.splash-inner{text-align:center;display:grid;justify-items:center}
+.splash .art{width:min(64vw,260px);height:auto;filter:drop-shadow(0 20px 40px color-mix(in srgb,var(--gold) 25%,transparent));animation:pop .9s cubic-bezier(.16,1,.3,1) both}
+.splash .spin{transform-origin:120px 120px;animation:spin 40s linear infinite}
+.splash .coins g{animation:drop .6s cubic-bezier(.34,1.4,.64,1) both}
+.splash .c3{animation-delay:.35s!important}.splash .c2{animation-delay:.5s!important}.splash .c1{animation-delay:.65s!important}
+.splash .tw{animation:tw 2.2s ease-in-out infinite}
+.splash h1{font-size:clamp(40px,12vw,56px);font-weight:800;line-height:1.2;margin-top:18px;background:linear-gradient(135deg,var(--gold),var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;animation:rise .7s .5s ease both}
+.splash p{color:var(--text);font-size:16px;margin:4px 0 0;animation:rise .7s .65s ease both}
+.splash small{color:var(--muted);font-size:12px;margin-top:22px;animation:rise .7s .8s ease both}
+.loader{height:3px;width:120px;background:var(--line);border-radius:3px;margin:26px auto 0;overflow:hidden}
+.loader:after{content:"";display:block;height:100%;width:45%;background:var(--gold);border-radius:3px;animation:load 1.2s infinite ease-in-out}
 @keyframes load{from{transform:translateX(180%)}to{transform:translateX(-280%)}}
-@keyframes rise{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
-@keyframes scaleIn{from{opacity:0;transform:scale(.96)}to{opacity:1;transform:scale(1)}}
-@keyframes softFloat{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes pop{from{opacity:0;transform:scale(.85)}to{opacity:1;transform:none}}
+@keyframes drop{from{opacity:0;transform:translateY(-26px)}to{opacity:1;transform:none}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes tw{0%,100%{opacity:.35}50%{opacity:1}}
 
-/* Header */
-header{
- display:flex;justify-content:space-between;align-items:center;
- gap:14px;margin:8px 0 25px;flex-wrap:wrap
-}
-.brand{display:flex;align-items:center;gap:14px}
-.brand-icon{
- width:52px;height:52px;border-radius:18px;
- background:linear-gradient(145deg,var(--card),var(--panel));
- display:grid;place-items:center;border:1px solid var(--gold);
- color:var(--gold);font-size:25px;
- box-shadow:0 8px 20px var(--gold-glow)
-}
-.brand h1{font-size:20px;margin:0;font-weight:800}
-.brand p{margin:3px 0 0;color:var(--muted);font-size:11.5px}
-.top-actions{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+/* Shell + header */
+.main{width:100%;max-width:1080px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 16px calc(116px + env(safe-area-inset-bottom))}
+.top{display:flex;align-items:center;gap:10px;margin-bottom:18px}
+.brand{display:flex;align-items:center;gap:12px;flex:1;min-width:0}
+.logo{width:48px;height:48px;border-radius:50%;border:2px solid var(--gold);display:grid;place-items:center;color:var(--gold);font-size:22px;background:var(--surface);flex:none}
+.brand small{display:block;color:var(--muted);font-size:12px}
+.brand h1{font-size:18px;line-height:1.3}
+.icon-btn{position:relative;width:44px;height:44px;border-radius:14px;border:1px solid var(--line);background:var(--surface);display:grid;place-items:center;font-size:19px;flex:none;padding:0}
+.icon-btn:hover{border-color:var(--gold)}
+.icon-btn select{position:absolute;inset:0;width:100%;height:100%;opacity:0;border:0;cursor:pointer}
 
-.btn{
- border:1px solid var(--line);background:var(--card);color:var(--text);
- padding:10px 15px;border-radius:13px;font-size:12px;font-weight:600;
- transition:all .2s ease;display:inline-flex;align-items:center;justify-content:center;gap:6px
-}
-.btn:hover{border-color:var(--gold);transform:translateY(-1px)}
-.btn.gold{
- background:linear-gradient(135deg,var(--gold),color-mix(in srgb,var(--gold) 80%,#fff));
- color:#13211b;border-color:var(--gold);font-weight:800;
- box-shadow:0 6px 20px var(--gold-glow)
-}
-.btn:active,.category-card:active,.clickable-item:active{transform:scale(.97)}
+/* Bottom nav (mobile) */
+.nav{position:fixed;z-index:20;bottom:0;inset-inline:0;display:flex;padding:0 8px env(safe-area-inset-bottom);height:calc(70px + env(safe-area-inset-bottom));background:var(--surface);border-radius:28px 28px 0 0;border-top:1px solid color-mix(in srgb,var(--gold) 35%,transparent);box-shadow:0 -10px 30px rgba(0,0,0,.35)}
+.nav-item{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;background:none;border:0;color:var(--muted);font-size:10.5px;font-weight:600;min-width:0}
+.nav-ico{width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font-size:20px;transition:transform .25s,background .25s}
+.nav-label{transition:transform .25s;white-space:nowrap}
+.nav-item.active{color:var(--gold)}
+.nav-item.active .nav-ico{color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--gold2));transform:translateY(-14px);border:4px solid var(--bg);box-shadow:0 8px 18px color-mix(in srgb,var(--gold) 35%,transparent)}
+.nav-item.active .nav-label{transform:translateY(-10px)}
 
-.theme-select{
- width:auto;min-width:130px;padding:9px 12px;
- background:var(--soft);color:var(--text);
- border:1px solid var(--line);border-radius:13px;font-size:11.5px;font-weight:600
-}
+/* Pages */
+.page-section{display:none}
+.page-section.active{display:block;animation:rise .3s ease both}
+.sec{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:24px 2px 12px}
+.sec h2{font-size:17px}
+.link{background:none;border:0;color:var(--gold);font-weight:700;font-size:13px;padding:6px}
+.sub{font-size:12px;color:var(--muted);margin-top:2px}
+.note{font-size:12px;color:var(--muted);margin-top:12px}
 
-/* Month */
-.monthbar{
- display:flex;justify-content:space-between;align-items:center;
- gap:12px;background:var(--panel);border:1px solid var(--line);
- border-radius:20px;padding:14px 18px;margin-bottom:20px;
- box-shadow:0 10px 30px rgba(0,0,0,.2)
-}
-.monthbar label{font-size:13px;font-weight:700;color:var(--gold)}
-input,select{
- background:var(--soft);color:var(--text);
- border:1px solid var(--line);border-radius:13px;
- padding:12px 14px;outline:none;width:100%;min-width:0;
- transition:border-color .2s,box-shadow .2s
-}
-input:focus,select:focus{border-color:var(--gold);box-shadow:0 0 0 3px var(--gold-glow)}
-input[type=month]{width:auto;min-width:160px;font-weight:700}
+/* Gold hero cards */
+.hero,.detail-hero{position:relative;overflow:hidden;border-radius:30px;padding:22px;color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--gold2));box-shadow:0 18px 40px color-mix(in srgb,var(--gold) 18%,transparent)}
+.hero:before,.detail-hero:before{content:"";position:absolute;width:220px;height:220px;border-radius:50%;inset-inline-end:-60px;top:-90px;background:rgba(255,255,255,.22)}
+.hero{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.hero-text{position:relative;min-width:0;display:grid;gap:10px;justify-items:start}
+.hero small{font-weight:700;font-size:13px;opacity:.8}
+.big{font-size:clamp(32px,9vw,50px);font-weight:800;line-height:1.1;direction:ltr}
+.big em{font-style:normal;font-size:.36em;font-weight:700;margin-inline-start:6px}
+.hero-art{position:relative;font-size:clamp(64px,19vw,108px);line-height:1;filter:drop-shadow(0 14px 14px rgba(60,35,0,.35));transform:rotate(-8deg);flex:none}
+.month-pill{max-width:100%;display:inline-flex;align-items:center;gap:8px;background:var(--ink);color:var(--gold);border-radius:999px;padding:0 8px 0 6px;height:42px}
+.month-pill input{height:34px;width:190px;max-width:100%;border:0;background:transparent;color:var(--gold);font-weight:700;padding:0 8px;box-shadow:none}
+.month-pill input:focus{box-shadow:none}
 
-/* Summary */
-.summary{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:22px}
-.stat{
- background:linear-gradient(155deg,var(--card),var(--panel));
- border:1px solid var(--line);border-radius:20px;
- padding:18px;min-height:118px;box-shadow:var(--shadow);
- position:relative;overflow:hidden;transition:transform .25s ease
-}
-.stat:hover{transform:translateY(-3px);border-color:var(--gold)}
-.stat::after{
- content:"";position:absolute;top:-20px;left:-20px;width:70px;height:70px;
- background:radial-gradient(circle,var(--gold-glow),transparent 70%);border-radius:50%
-}
-.stat small{color:var(--muted);font-size:11.5px;font-weight:600}
-.stat strong{
- display:block;font-size:23px;margin-top:10px;
- direction:ltr;text-align:right;color:var(--gold);
- overflow-wrap:anywhere;font-weight:800
-}
-.stat span{font-size:10.5px;color:var(--muted)}
+/* Tiles + stats */
+.dash-cols{display:grid;gap:0 28px}
+.tiles,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.tile{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px 6px;display:grid;justify-items:center;gap:4px;transition:border-color .2s,transform .2s}
+.tile:hover{border-color:var(--gold)}.tile:active{transform:scale(.97)}
+.ti{width:58px;height:58px;border-radius:20px;background:var(--surface2);display:grid;place-items:center;font-size:30px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
+.tile b{font-size:13px}
+.amt{font-size:11.5px;color:var(--gold);direction:ltr;font-weight:700}
+.stat{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:14px 12px;min-width:0}
+.stat small{display:block;color:var(--muted);font-size:11.5px;line-height:1.5;min-height:34px}
+.stat strong{display:block;font-size:22px;color:var(--gold);direction:ltr;text-align:right;margin-top:6px}
+.stat span{font-size:11px;color:var(--muted)}
 
-/* Panels */
-.panel{
- background:var(--panel);border:1px solid var(--line);
- border-radius:22px;padding:20px;box-shadow:var(--shadow);margin-bottom:18px
-}
-.panel-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:17px}
-.panel h2{font-size:16px;margin:0;font-weight:800}
-.sub{font-size:11.5px;color:var(--muted);margin-top:4px}
-.form-grid{display:grid;grid-template-columns:1fr 1fr;gap:13px}
-.field label{display:block;color:var(--muted);font-size:11.5px;margin:0 0 7px;font-weight:600}
-.field.full{grid-column:1/-1}
+/* Panels + forms */
+.panel{background:var(--surface);border:1px solid var(--line);border-radius:28px;padding:18px;margin-bottom:16px}
+.panel-head{margin-bottom:16px}
+.panel h2{font-size:16px}
+.form-grid{display:grid;gap:12px}
+.field label{display:block;font-size:12px;color:var(--muted);margin:0 6px 6px;font-weight:600}
+input{width:100%;min-width:0;height:50px;padding:0 20px;border-radius:999px;background:transparent;border:1.5px solid color-mix(in srgb,var(--gold) 70%,transparent);outline:0;appearance:none;-webkit-appearance:none;text-align:start;transition:box-shadow .2s}
+input::placeholder{color:var(--muted)}
+input:focus{box-shadow:0 0 0 4px color-mix(in srgb,var(--gold) 20%,transparent);border-color:var(--gold)}
+input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
 .form-actions{display:flex;gap:10px;margin-top:16px}
-.form-actions button{flex:1;padding:12px}
+.form-actions .btn{flex:1}
+.btn{height:50px;padding:0 22px;border-radius:999px;border:1.5px solid var(--line);background:transparent;font-weight:700;display:inline-flex;align-items:center;justify-content:center;gap:6px;transition:transform .15s,border-color .2s}
+.btn:hover{border-color:var(--gold)}.btn:active{transform:scale(.97)}
+.btn.gold{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);border-color:transparent;font-weight:800;box-shadow:0 8px 20px color-mix(in srgb,var(--gold) 22%,transparent)}
+.back-btn{height:44px;margin-bottom:14px}
 
-/* Tabs */
-.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:15px}
-.tab{
- border:1px solid var(--line);background:var(--soft);
- color:var(--muted);border-radius:12px;padding:9px 14px;font-size:12px;font-weight:600;
- transition:.2s
-}
-.tab.active{background:var(--gold);color:#14241e;border-color:var(--gold);font-weight:800}
+/* Expense categories */
+.cats{display:grid;gap:12px}
+.category-card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"i n a" "i t a";align-items:center;column-gap:14px;row-gap:4px;text-align:start;padding:14px;border-radius:26px;background:var(--bg);border:1.5px solid color-mix(in srgb,var(--gold) 45%,transparent);transition:border-color .2s,transform .2s}
+.category-card:hover{border-color:var(--gold)}.category-card:active{transform:scale(.98)}
+.category-icon{grid-area:i;width:60px;height:60px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:28px;background:var(--surface)}
+.category-card-info{grid-area:n}
+.category-card h3{font-size:15px}
+.category-card p{margin:0;font-size:11.5px;color:var(--muted)}
+.category-total{grid-area:t;justify-self:start;font-size:12.5px;font-weight:800;color:var(--gold);direction:ltr}
+.category-arrow{grid-area:a;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);font-weight:800;font-size:18px;box-shadow:0 6px 14px color-mix(in srgb,var(--gold) 30%,transparent)}
+.category-detail{display:none}
+.category-detail.active{display:block;animation:rise .3s ease both}
+.category-home.hidden{display:none}
+.detail-hero{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:16px}
+.detail-hero>*{position:relative}
+.detail-hero-icon{width:68px;height:68px;border-radius:22px;background:rgba(255,255,255,.35);display:grid;place-items:center;font-size:36px;flex:none}
+.detail-hero-info{flex:1;min-width:140px}
+.detail-hero-info h2{font-size:21px}
+.detail-hero-info p{margin:2px 0 0;font-size:12.5px;opacity:.8}
+.detail-hero-badge{background:var(--ink);color:var(--gold);padding:8px 18px;border-radius:999px;text-align:center}
+.detail-hero-badge small{display:block;font-size:10.5px;opacity:.8}
+.detail-hero-badge strong{font-size:16px;direction:ltr;display:block}
 
 /* Lists */
-.list{display:flex;flex-direction:column;gap:10px}
-.item{
- display:flex;align-items:center;justify-content:space-between;
- gap:12px;background:var(--soft);border:1px solid var(--line);
- border-radius:15px;padding:13px 15px;transition:all .2s ease
-}
-.item.clickable-item{cursor:pointer}
-.item.clickable-item:hover{border-color:var(--gold);background:var(--card);transform:translateX(-3px)}
-.item-main{min-width:0;display:flex;align-items:center;gap:12px}
-.item-badge{
- width:40px;height:40px;border-radius:12px;background:var(--panel);
- border:1px solid var(--line);display:grid;place-items:center;font-size:19px;flex-shrink:0
-}
-.item-title{font-size:13px;font-weight:700}
-.item-meta{font-size:11px;color:var(--muted);margin-top:3px}
-.amount{direction:ltr;white-space:nowrap;color:var(--gold);font-size:13.5px;font-weight:800}
-.item-actions{display:flex;gap:6px}
-.mini{
- background:var(--panel);border:1px solid var(--line);color:var(--muted);
- border-radius:9px;padding:6px 10px;font-size:11px;font-weight:600;transition:.2s
-}
-.mini:hover{border-color:var(--gold);color:var(--text)}
-.mini.del:hover{border-color:var(--red);color:var(--red)}
-.empty{
- text-align:center;color:var(--muted);font-size:12.5px;padding:30px 12px;
- border:1px dashed var(--line);border-radius:16px;background:rgba(0,0,0,.1)
-}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px 12px;padding:10px 14px;border-radius:26px;background:var(--bg);border:1px solid var(--line)}
+.item-main{display:flex;align-items:center;gap:12px;min-width:0}
+.item-badge{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:20px;flex:none}
+.item-title{font-weight:700;font-size:13.5px;overflow-wrap:anywhere}
+.item-meta{font-size:11.5px;color:var(--muted)}
+.amount{direction:ltr;white-space:nowrap;color:var(--gold);font-weight:800;font-size:14px}
+.item-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
+.mini{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;font-weight:600}
+.mini:hover{border-color:var(--gold);color:var(--text)}.mini.del:hover{border-color:var(--danger);color:var(--danger)}
+.empty{text-align:center;color:var(--muted);padding:28px 12px;border:1.5px dashed var(--line);border-radius:26px}
+.tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.tab{background:none;border:0;padding:10px 2px;color:var(--muted);font-weight:700;position:relative}
+.tab.active{color:var(--gold)}
+.tab.active:after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:3px;border-radius:3px;background:var(--gold)}
 
-/* Category Cards */
-.category-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
-.category-card{
- --category-color:var(--gold);
- position:relative;overflow:hidden;
- border:1px solid var(--line);border-radius:24px;
- padding:25px 17px;background:linear-gradient(155deg,var(--card),var(--soft));
- text-align:center;color:var(--text);transition:all .28s cubic-bezier(.16,1,.3,1);
- display:flex;flex-direction:column;align-items:center;justify-content:center;
- box-shadow:0 12px 30px rgba(0,0,0,.2);min-height:220px
-}
-.category-card::before{
- content:"";position:absolute;inset:0;opacity:.09;pointer-events:none;
- background:radial-gradient(circle at 50% 0,var(--category-color),transparent 65%)
-}
-.category-card[data-open-category="fuel"]{--category-color:#ffad62}
-.category-card[data-open-category="food"]{--category-color:#75d6a2}
-.category-card[data-open-category="daily"]{--category-color:#8dbaff}
-.category-card:hover{
- border-color:var(--category-color);transform:translateY(-5px);
- box-shadow:0 18px 40px rgba(0,0,0,.28)
-}
-.category-icon{
- width:78px;height:78px;margin:0 auto 15px;border-radius:24px;
- display:grid;place-items:center;font-size:36px;
- background:var(--soft);border:1px solid color-mix(in srgb,var(--category-color) 50%,var(--line));
- box-shadow:inset 0 2px 10px rgba(255,255,255,.04),0 8px 20px rgba(0,0,0,.22);
- transition:transform .3s ease
-}
-.category-card:hover .category-icon{transform:scale(1.08) rotate(-4deg)}
-.category-card h3{font-size:16px;margin:0 0 6px;font-weight:800}
-.category-card p{font-size:11.5px;color:var(--muted);margin:0 0 14px}
-.category-total{
- font-size:13px;color:var(--category-color);font-weight:800;
- background:var(--panel);padding:7px 14px;border-radius:20px;
- border:1px solid color-mix(in srgb,var(--category-color) 35%,var(--line));
- direction:ltr
-}
-.category-arrow{
- position:absolute;top:14px;left:14px;font-size:15px;color:var(--category-color);
- opacity:.7;transition:.2s
-}
-.category-card:hover .category-arrow{opacity:1;transform:translateX(-3px)}
-
-/* Category Detail */
-.category-detail{display:none;animation:scaleIn .32s cubic-bezier(.16,1,.3,1) both}
-.category-detail.active{display:block}
-.category-home.hidden{display:none}
-.detail-topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:16px;gap:10px}
-.back-btn{background:var(--panel);border:1px solid var(--line);padding:10px 16px;border-radius:14px;font-weight:700}
-.detail-hero{
- --cat-color:var(--gold);
- display:flex;align-items:center;gap:16px;
- background:linear-gradient(135deg,var(--card),var(--panel));
- border:1px solid color-mix(in srgb,var(--cat-color) 55%,var(--line));
- border-radius:24px;padding:20px;margin-bottom:18px;
- box-shadow:0 15px 35px rgba(0,0,0,.2);
- position:relative;overflow:hidden
-}
-.detail-hero[data-type="fuel"]{--cat-color:#ffad62}
-.detail-hero[data-type="food"]{--cat-color:#75d6a2}
-.detail-hero[data-type="daily"]{--cat-color:#8dbaff}
-.detail-hero::before{
- content:"";position:absolute;top:-30px;left:-30px;width:120px;height:120px;
- background:radial-gradient(circle,color-mix(in srgb,var(--cat-color) 30%,transparent),transparent 70%);
- border-radius:50%
-}
-.detail-hero-icon{
- width:74px;height:74px;border-radius:22px;
- display:grid;place-items:center;font-size:38px;
- background:var(--soft);border:1px solid var(--cat-color);
- flex-shrink:0;box-shadow:0 10px 25px rgba(0,0,0,.3)
-}
-.detail-hero-info{flex:1;min-width:0}
-.detail-hero-info h2{margin:0;font-size:21px;color:var(--cat-color);font-weight:800}
-.detail-hero-info p{margin:5px 0 0;font-size:12px;color:var(--muted)}
-.detail-hero-badge{text-align:left;background:var(--soft);padding:10px 14px;border-radius:16px;border:1px solid var(--line)}
-.detail-hero-badge small{display:block;font-size:10px;color:var(--muted)}
-.detail-hero-badge strong{font-size:16px;color:var(--cat-color);direction:ltr;display:block;margin-top:2px}
-
-/* Navigation */
-.navbar{
- display:flex;gap:8px;padding:8px;background:var(--nav);
- border:1px solid var(--line);border-radius:19px;margin:-6px 0 20px;
- position:sticky;top:10px;z-index:15;backdrop-filter:blur(16px);
- -webkit-backdrop-filter:blur(16px);box-shadow:0 12px 35px rgba(0,0,0,.3)
-}
-.nav-item{
- flex:1;display:flex;align-items:center;justify-content:center;gap:8px;
- padding:12px 10px;border:1px solid transparent;border-radius:14px;
- background:transparent;color:var(--muted);font-size:12px;font-weight:700;transition:all .2s ease
-}
-.nav-item:hover{color:var(--text)}
-.nav-item.active{background:var(--gold);color:#13211b;box-shadow:0 5px 15px var(--gold-glow)}
-.nav-item .nav-ico{font-size:19px}
-.page-section{display:none;animation:rise .28s ease both}
-.page-section.active{display:block}
-
-/* About Section - New Design */
-.about-hero{
- position:relative;overflow:hidden;
- border:1px solid var(--line);border-radius:26px;padding:30px 22px;
- background:
- radial-gradient(circle at 50% 0%,var(--card) 0,transparent 58%),
- linear-gradient(145deg,var(--panel),var(--soft));
- text-align:center
-}
-.about-hero::before{
- content:"";position:absolute;width:220px;height:220px;border-radius:50%;
- border:1px solid var(--line);top:-145px;right:-80px;opacity:.5
-}
-.about-hero::after{
- content:"";position:absolute;width:180px;height:180px;border-radius:50%;
- border:1px solid var(--line);bottom:-125px;left:-65px;opacity:.4
-}
-.about-content{position:relative;z-index:1}
-.avatar-frame{
- width:190px;height:220px;margin:0 auto 20px;padding:6px;
- border-radius:23px;
- background:linear-gradient(135deg,var(--gold),var(--line),var(--gold));
- box-shadow:0 15px 40px rgba(0,0,0,.4);
- animation:softFloat 5s ease-in-out infinite
-}
-.avatar-placeholder{
- width:100%;height:100%;border-radius:18px;
- background:var(--panel);border:2px solid var(--panel);
- display:grid;place-items:center;color:var(--gold);
- font-size:50px;overflow:hidden
-}
-.avatar-placeholder img{
- width:100%;height:100%;object-fit:cover;object-position:center;display:none
-}
-.about-hero h2{font-size:24px;color:var(--gold);margin:0 0 6px;font-weight:800}
-.about-hero .role{
- display:inline-flex;align-items:center;gap:7px;
- font-size:12px;color:var(--mint);font-weight:700;
- background:var(--soft);border:1px solid var(--line);
- border-radius:30px;padding:7px 15px
-}
-.about-copy{
- max-width:620px;margin:17px auto 0;color:var(--text);
- font-size:12.5px;line-height:2.1
-}
-.photo-upload{
- display:inline-flex;align-items:center;justify-content:center;gap:8px;
- margin-top:19px;padding:12px 18px;border-radius:14px;
- border:1px solid var(--gold);background:var(--gold-glow);
- color:var(--gold);font-size:12px;font-weight:800;cursor:pointer;transition:.2s
-}
-.photo-upload:hover{background:var(--gold);color:#14241e;transform:translateY(-2px)}
+/* About */
+.about-hero{text-align:center;padding:10px 0 6px}
+.avatar-frame{width:150px;height:150px;margin:0 auto 16px;padding:5px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold2))}
+.avatar-placeholder{width:100%;height:100%;border-radius:50%;background:var(--surface2);display:grid;place-items:center;font-size:52px;overflow:hidden}
+.avatar-placeholder img{width:100%;height:100%;object-fit:cover;display:none}
+.about-hero h2{font-size:23px;color:var(--gold)}
+.role{display:inline-block;margin-top:8px;padding:5px 16px;border-radius:999px;border:1px solid var(--line);font-size:12.5px;font-weight:700}
+.about-copy{max-width:560px;margin:16px auto 0;line-height:2.1;font-size:13px}
+.photo-upload{display:inline-flex;align-items:center;gap:8px;margin-top:18px;height:46px;padding:0 20px;border-radius:999px;border:1.5px solid var(--gold);color:var(--gold);font-weight:700;cursor:pointer}
+.photo-upload:hover{background:var(--gold);color:var(--ink)}
 .photo-upload input{display:none}
+.about-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:20px}
+.about-mini{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:14px 6px;text-align:center}
+.mini-icon{font-size:24px}.about-mini b{display:block;color:var(--gold);font-size:12.5px}.about-mini span{font-size:10.5px;color:var(--muted)}
+.about-info-head{display:flex;align-items:center;gap:12px;margin-bottom:14px}
+.about-info-icon{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--gold);display:grid;place-items:center;font-size:19px}
+.about-detail{display:grid;grid-template-columns:1fr;gap:10px}
+.detail-card{background:var(--bg);border:1px solid var(--line);border-radius:22px;padding:14px 18px}
+.detail-icon{font-size:18px}.detail-card small{display:block;color:var(--muted);font-size:11px}.detail-card strong{font-size:13px}
+.about-signature{margin-top:14px;padding:14px;border-radius:22px;border:1.5px dashed var(--line);text-align:center;color:var(--muted);font-size:12px}
+.about-signature strong{display:block;color:var(--gold);font-size:13.5px}
+.footer{text-align:center;color:var(--muted);font-size:11.5px;margin-top:20px}
 
-.about-cards{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:16px}
-.about-mini{
- background:linear-gradient(145deg,var(--card),var(--soft));
- border:1px solid var(--line);border-radius:18px;padding:17px 10px;text-align:center;
- transition:.25s
+/* Larger phones */
+@media(min-width:480px){
+.form-grid{grid-template-columns:1fr 1fr}.field.full{grid-column:1/-1}
+.about-detail{grid-template-columns:1fr 1fr}
+.item{grid-template-columns:minmax(0,1fr) auto auto}.item-actions{grid-column:auto}
 }
-.about-mini:hover{transform:translateY(-3px);border-color:var(--gold)}
-.about-mini .mini-icon{
- width:42px;height:42px;margin:0 auto 9px;border-radius:14px;
- display:grid;place-items:center;background:var(--panel);font-size:20px;
- border:1px solid var(--line)
+/* Tablet: side rail on the start (right) edge */
+@media(min-width:768px){
+.shell{display:grid;grid-template-columns:96px minmax(0,1fr)}
+.nav{position:sticky;top:0;align-self:start;inset-inline:auto;height:100dvh;flex-direction:column;justify-content:flex-start;gap:8px;padding:28px 10px;border-radius:0;border-top:0;border-inline-end:1px solid var(--line);box-shadow:none}
+.nav-item{flex:none;padding:10px 2px;border-radius:20px}
+.nav-item.active{background:color-mix(in srgb,var(--gold) 13%,transparent)}
+.nav-item.active .nav-ico{transform:none;border:0;width:40px;height:40px}
+.nav-item.active .nav-label{transform:none}
+.main{padding:30px 32px 48px}
+.hero{padding:30px 34px}.hero-text{gap:14px}
+.cats{grid-template-columns:repeat(3,1fr)}
+.category-card{grid-template-columns:1fr auto;grid-template-areas:"i a" "n n" "t t";padding:20px;row-gap:8px;border-radius:30px;min-height:200px;align-content:space-between}
+.category-icon{width:76px;height:76px;font-size:36px}
+.category-card h3{font-size:17px}
+.panel{padding:24px}
+.about-cards{gap:14px}
 }
-.about-mini b{display:block;color:var(--gold);font-size:13px;margin-bottom:4px}
-.about-mini span{font-size:10.5px;color:var(--muted)}
-
-.about-info-head{display:flex;align-items:center;gap:12px;margin-bottom:17px}
-.about-info-icon{
- width:43px;height:43px;border-radius:14px;background:var(--soft);
- border:1px solid var(--line);display:grid;place-items:center;font-size:20px;color:var(--gold)
+@media(min-width:900px){
+.dash-cols{grid-template-columns:1fr 1fr}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}
 }
-.about-detail{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.detail-card{
- background:linear-gradient(145deg,var(--soft),var(--card));
- border:1px solid var(--line);border-radius:17px;padding:16px;text-align:right;
- transition:.2s
+/* Desktop: labelled sidebar */
+@media(min-width:1100px){
+.shell{grid-template-columns:232px minmax(0,1fr)}
+.nav{padding:34px 18px}
+.nav-item{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;font-size:14px}
+.tile{padding:20px 8px}
 }
-.detail-card:hover{border-color:var(--gold)}
-.detail-card .detail-icon{font-size:19px;margin-bottom:8px;display:block}
-.detail-card small{color:var(--muted);font-size:10.5px}
-.detail-card strong{display:block;font-size:12.5px;margin-top:5px;color:var(--text)}
-.about-signature{
- margin-top:16px;padding:15px;border-radius:16px;
- border:1px dashed var(--line);text-align:center;color:var(--muted);
- font-size:11px;line-height:1.9
-}
-.about-signature strong{color:var(--gold);display:block;font-size:13px;margin-bottom:4px}
-
-.note{font-size:11.5px;color:var(--muted);line-height:1.9}
-.footer{text-align:center;color:var(--muted);font-size:11px;margin-top:24px;padding-bottom:10px}
-
-/* Responsive */
-@media(max-width:760px){
- .navbar{
-  position:fixed;top:auto;bottom:12px;left:12px;right:12px;
-  margin:0;padding:7px;z-index:20;border-radius:20px;
-  background:var(--nav);box-shadow:0 15px 40px rgba(0,0,0,.6)
- }
- .nav-item{flex-direction:column;gap:4px;padding:8px 4px;font-size:10px}
- .nav-item .nav-ico{font-size:19px}
- .app{padding:14px 14px 115px}
- .summary{grid-template-columns:repeat(2,1fr);gap:10px}
- .stat{min-height:98px;padding:14px}
- .stat strong{font-size:19px}
- .brand h1{font-size:17px}
- .top-actions .btn{padding:8px 11px}
- .panel{padding:16px}
- .monthbar{padding:12px 14px}
- .monthbar input{min-width:135px}
- .category-grid{grid-template-columns:1fr;gap:12px}
- .category-card{
-  min-height:unset;flex-direction:row;align-items:center;text-align:right;
-  gap:15px;padding:16px
- }
- .category-icon{width:62px;height:62px;margin:0;font-size:28px;border-radius:18px;flex-shrink:0}
- .category-card-info{flex:1;min-width:0}
- .category-card h3{margin-bottom:3px;font-size:15px}
- .category-card p{margin:0;font-size:11px}
- .category-total{white-space:nowrap;font-size:12px;padding:6px 10px}
- .category-arrow{display:none}
- .detail-hero{padding:16px;gap:12px;flex-wrap:wrap}
- .detail-hero-icon{width:60px;height:60px;font-size:30px;border-radius:18px}
- .detail-hero-info h2{font-size:18px}
- .detail-hero-badge{width:100%;display:flex;justify-content:space-between;align-items:center;margin-top:4px}
- .avatar-frame{width:180px;height:210px}
-}
-@media(max-width:420px){
- .about-detail{grid-template-columns:1fr}
- .about-hero{padding:22px 14px}
- .form-grid{grid-template-columns:1fr}
- .field.full{grid-column:auto}
- .top-actions{max-width:100%}
- .theme-select{min-width:115px}
- .item{flex-wrap:wrap}
- .about-cards{gap:8px}
- .about-mini{padding:14px 6px}
- .about-mini span{font-size:9.5px}
- .avatar-frame{width:165px;height:195px}
-}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
-
 <body>
-
-<!-- Splash Screen -->
 <div class="splash" id="splash">
  <div class="splash-inner">
-  <div class="splash-logo">
-   <svg viewBox="0 0 64 64" fill="none">
-    <path d="M10 43 32 10l22 33M17 43h30M24 43l8-13 8 13M32 10v20" stroke="#e6c477" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>
-    <circle cx="32" cy="50" r="3" fill="#e6c477"/>
-   </svg>
-  </div>
-  <h1>حساباتی مانگانە</h1>
-  <p>ڕێکخستن و بەڕێوەبردنی پارە و کات</p>
+  <svg class="art" viewBox="0 0 240 240" fill="none" aria-hidden="true">
+ <defs>
+  <linearGradient id="gg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" style="stop-color:var(--gold)"/><stop offset="1" style="stop-color:var(--gold2)"/></linearGradient>
+  <radialGradient id="gl" cx=".5" cy=".5" r=".5"><stop offset="0" style="stop-color:var(--gold);stop-opacity:.35"/><stop offset="1" style="stop-color:var(--gold);stop-opacity:0"/></radialGradient>
+ </defs>
+ <circle cx="120" cy="120" r="118" fill="url(#gl)"/>
+ <circle cx="120" cy="120" r="108" stroke="var(--gold)" stroke-opacity=".35" stroke-dasharray="2 7" stroke-linecap="round"/>
+ <g class="spin" stroke="var(--gold)" stroke-opacity=".55" stroke-width="1.2">
+  <rect x="44" y="44" width="152" height="152" rx="4"/><rect x="44" y="44" width="152" height="152" rx="4" transform="rotate(45 120 120)"/>
+ </g>
+ <circle cx="120" cy="120" r="74" fill="var(--surface)" stroke="url(#gg)" stroke-width="2.5"/>
+ <path d="M134 56a26 26 0 1 0 0 42a21 21 0 1 1 0-42z" fill="url(#gg)"/>
+ <path d="M150 62l2.6 6.4 6.9.5-5.3 4.4 1.7 6.7-5.9-3.7-5.9 3.7 1.7-6.7-5.3-4.4 6.9-.5z" fill="url(#gg)"/>
+ <g class="coins">
+  <g class="c3"><path d="M82 160v10c0 6 17 11 38 11s38-5 38-11v-10z" fill="var(--gold2)"/><ellipse cx="120" cy="160" rx="38" ry="11" fill="url(#gg)"/></g>
+  <g class="c2"><path d="M82 146v10c0 6 17 11 38 11s38-5 38-11v-10z" fill="var(--gold2)"/><ellipse cx="120" cy="146" rx="38" ry="11" fill="url(#gg)"/></g>
+  <g class="c1"><path d="M82 132v10c0 6 17 11 38 11s38-5 38-11v-10z" fill="var(--gold2)"/><ellipse cx="120" cy="132" rx="38" ry="11" fill="url(#gg)"/><ellipse cx="120" cy="132" rx="27" ry="7" stroke="var(--ink)" stroke-opacity=".45"/></g>
+ </g>
+ <g fill="var(--gold)" class="tw"><path d="M44 96l2 5 5 2-5 2-2 5-2-5-5-2 5-2z"/><path d="M198 150l1.6 4 4 1.6-4 1.6-1.6 4-1.6-4-4-1.6 4-1.6z"/><path d="M190 70l1.3 3.2 3.2 1.3-3.2 1.3-1.3 3.2-1.3-3.2-3.2-1.3 3.2-1.3z"/></g>
+</svg>
+  <h1>ژمێریار</h1>
+  <p>ژمێریاری مانگانەی تۆ</p>
   <div class="loader"></div>
+  <small>خەرجی · کاتی کار · هەمووی لە یەک شوێن</small>
  </div>
 </div>
 
-<div class="app">
-
-<!-- Header -->
-<header>
- <div class="brand">
-  <div class="brand-icon">◈</div>
-  <div>
-   <h1>حساباتی مانگانە</h1>
-   <p>بەڕێوەبردنی خەرجی و کاتی کارکردن</p>
-  </div>
- </div>
-
- <div class="top-actions">
-  <select class="theme-select" id="themeSelect" aria-label="هەڵبژاردنی ڕەنگ">
-   <option value="green">🟢 سەوز و زێڕین</option>
-   <option value="orange">🟠 پرتەقاڵی</option>
-   <option value="black">⚫ ڕەش</option>
-   <option value="blue">🔵 شین</option>
-   <option value="purple">🟣 مۆر</option>
-   <option value="pink">🌸 پەمەیی</option>
-   <option value="red">🔴 سوور</option>
-   <option value="teal">🩵 فیرووزەیی</option>
-  </select>
-  <button class="btn" id="exportBtn">📥 هەناردە</button>
-  <button class="btn" id="importBtn">📤 گەڕاندنەوە</button>
-  <input type="file" id="importFile" accept="application/json" hidden>
- </div>
-</header>
-
-<!-- Navigation -->
-<nav class="navbar" aria-label="مینۆی سەرەکی">
- <button class="nav-item active" data-page="dashboard"><span class="nav-ico">⌂</span><span>سەرەتا</span></button>
- <button class="nav-item" data-page="expenses"><span class="nav-ico">💳</span><span>خەرجییەکان</span></button>
- <button class="nav-item" data-page="attendance"><span class="nav-ico">🕒</span><span>کار و کات</span></button>
- <button class="nav-item" data-page="about"><span class="nav-ico">👤</span><span>دەربارە</span></button>
+<div class="shell">
+<nav class="nav" aria-label="مینۆی سەرەکی">
+ <button class="nav-item active" data-page="dashboard"><span class="nav-ico">⌂</span><span class="nav-label">سەرەتا</span></button>
+ <button class="nav-item" data-page="expenses"><span class="nav-ico">💳</span><span class="nav-label">خەرجییەکان</span></button>
+ <button class="nav-item" data-page="attendance"><span class="nav-ico">🕒</span><span class="nav-label">کار و کات</span></button>
+ <button class="nav-item" data-page="about"><span class="nav-ico">👤</span><span class="nav-label">دەربارە</span></button>
 </nav>
+
+<main class="main">
+<header class="top">
+ <div class="brand">
+  <div class="logo">◈</div>
+  <div><small>بەخێربێیت بۆ</small><h1>ژمێریار</h1></div>
+ </div>
+ <label class="icon-btn" title="گۆڕینی ڕەنگ">🎨
+  <select id="themeSelect" aria-label="گۆڕینی ڕەنگی ڕووکار">
+   <option value="black">🌙 شەوانە و زێڕین</option>
+   <option value="blue">🌌 شینی ئاسمانی</option>
+   <option value="purple">🪻 مۆری تاریک</option>
+   <option value="green">🕌 سەوزی ئیسلامی</option>
+  </select>
+ </label>
+ <button class="icon-btn" id="exportBtn" aria-label="هەناردەکردنی داتا" title="هەناردە">📥</button>
+ <button class="icon-btn" id="importBtn" aria-label="گەڕاندنەوەی داتا" title="گەڕاندنەوە">📤</button>
+ <input type="file" id="importFile" accept="application/json" hidden>
+</header>
 
 <!-- Dashboard -->
 <section class="page-section active" id="page-dashboard">
- <div class="monthbar">
-  <div>
-   <label>📅 مانگی حسابات</label>
-   <div class="sub">مانگی دڵخوازت هەڵبژێرە بۆ بینینی داتاکان</div>
+ <div class="hero">
+  <div class="hero-text">
+   <small>کۆی خەرجی مانگ</small>
+   <div class="big"><span id="totalExpense">0</span><em>د.ع</em></div>
+   <label class="month-pill"><input type="month" id="month" aria-label="مانگی حسابات"></label>
   </div>
-  <input type="month" id="month">
+  <div class="hero-art" aria-hidden="true">💰</div>
  </div>
 
- <section class="summary">
-  <div class="stat"><small>💸 کۆی خەرجی مانگ</small><strong id="totalExpense">0</strong><span>دیناری عێراقی</span></div>
-  <div class="stat"><small>🗓️ ڕۆژەکانی کارکردن</small><strong id="workDays">0</strong><span>ڕۆژ</span></div>
-  <div class="stat"><small>⏳ کۆی کاتی نەهاتن</small><strong id="missedHours">0</strong><span>کاتژمێر</span></div>
-  <div class="stat"><small>⏱️ کۆی سەعاتی کار</small><strong id="workHours">0</strong><span>کاتژمێر</span></div>
- </section>
-
- <section class="panel">
-  <div class="panel-head">
-   <div>
-    <h2>📊 پوختەی خەرجییەکان</h2>
-    <div class="sub">کلیک لە هەر بەشێک بکە بۆ کردنەوەی تۆمارەکانی</div>
+ <div class="dash-cols">
+  <div>
+   <div class="sec"><h2>بەشەکانی خەرجی</h2><button class="link" data-go="expenses">هەمووی</button></div>
+   <div class="tiles" id="dashboardCategories"></div>
+  </div>
+  <div>
+   <div class="sec"><h2>کار و کات</h2><button class="link" data-go="attendance">تۆمارکردن</button></div>
+   <div class="stats">
+    <div class="stat"><small>ڕۆژی کارکردن</small><strong id="workDays">0</strong><span>ڕۆژ</span></div>
+    <div class="stat"><small>سەعاتی کار</small><strong id="workHours">0</strong><span>کاتژمێر</span></div>
+    <div class="stat"><small>کاتی نەهاتن</small><strong id="missedHours">0</strong><span>کاتژمێر</span></div>
    </div>
   </div>
-  <div class="list" id="dashboardCategories"></div>
- </section>
+ </div>
 </section>
 
 <!-- Expenses -->
 <section class="page-section" id="page-expenses">
-
  <div class="category-home" id="categoryHome">
-  <section class="panel">
-   <div class="panel-head">
-    <div>
-     <h2>💳 بەشەکانی خەرجی</h2>
-     <div class="sub">بەشێک هەڵبژێرە بۆ کردنەوە و تۆمارکردنی خەرجی تایبەت بە خۆی</div>
-    </div>
-   </div>
-
-   <div class="category-grid">
-    <button class="category-card" data-open-category="fuel">
-     <span class="category-arrow">←</span>
-     <div class="category-icon">⛽</div>
-     <div class="category-card-info">
-      <h3>بەنزین</h3>
-      <p>تۆمارکردن و بینینی خەرجی بەنزین</p>
-     </div>
-     <div class="category-total" id="fuelTotal">0 د.ع</div>
-    </button>
-
-    <button class="category-card" data-open-category="food">
-     <span class="category-arrow">←</span>
-     <div class="category-icon">🍽️</div>
-     <div class="category-card-info">
-      <h3>خواردن</h3>
-      <p>تۆمارکردن و بینینی خەرجی خواردن</p>
-     </div>
-     <div class="category-total" id="foodTotal">0 د.ع</div>
-    </button>
-
-    <button class="category-card" data-open-category="daily">
-     <span class="category-arrow">←</span>
-     <div class="category-icon">🧾</div>
-     <div class="category-card-info">
-      <h3>خەرجی ڕۆژانە</h3>
-      <p>خەرجییە جۆراوجۆرەکانی ڕۆژانە</p>
-     </div>
-     <div class="category-total" id="dailyTotal">0 د.ع</div>
-    </button>
-   </div>
-  </section>
+  <div class="sec" style="margin-top:4px"><div><h2>بەشەکانی خەرجی</h2><div class="sub">بەشێک هەڵبژێرە بۆ تۆمارکردنی خەرجی</div></div></div>
+  <div class="cats">
+   <button class="category-card" data-open-category="fuel">
+    <div class="category-icon">⛽</div>
+    <div class="category-card-info"><h3>بەنزین</h3><p>خەرجی بەنزین</p></div>
+    <div class="category-total" id="fuelTotal">0 د.ع</div>
+    <span class="category-arrow">←</span>
+   </button>
+   <button class="category-card" data-open-category="food">
+    <div class="category-icon">🍽️</div>
+    <div class="category-card-info"><h3>خواردن</h3><p>خەرجی خواردن</p></div>
+    <div class="category-total" id="foodTotal">0 د.ع</div>
+    <span class="category-arrow">←</span>
+   </button>
+   <button class="category-card" data-open-category="daily">
+    <div class="category-icon">🧾</div>
+    <div class="category-card-info"><h3>خەرجی ڕۆژانە</h3><p>خەرجییە جۆراوجۆرەکان</p></div>
+    <div class="category-total" id="dailyTotal">0 د.ع</div>
+    <span class="category-arrow">←</span>
+   </button>
+  </div>
  </div>
 
- <!-- Category Detail -->
  <div class="category-detail" id="categoryDetail">
-  <div class="detail-topbar">
-   <button class="btn back-btn" id="backCategories">→ گەڕانەوە بۆ هەموو بەشەکان</button>
-  </div>
-
+  <button class="btn back-btn" id="backCategories">→ گەڕانەوە بۆ بەشەکان</button>
   <div class="detail-hero" id="detailHero">
    <div class="detail-hero-icon" id="detailIcon">⛽</div>
-   <div class="detail-hero-info">
-    <h2 id="detailTitle">بەنزین</h2>
-    <p id="detailDescription">تۆمارکردنی خەرجی بەنزین</p>
-   </div>
-   <div class="detail-hero-badge">
-    <small>کۆی گشتی ئەم بەشە</small>
-    <strong id="expenseTotal">0 د.ع</strong>
-   </div>
+   <div class="detail-hero-info"><h2 id="detailTitle">بەنزین</h2><p id="detailDescription">تۆمارکردنی خەرجی بەنزین</p></div>
+   <div class="detail-hero-badge"><small>کۆی ئەم بەشە</small><strong id="expenseTotal">0 د.ع</strong></div>
   </div>
 
-  <section class="panel">
-   <div class="panel-head">
-    <div>
-     <h2 id="formTitle">زیادکردنی خەرجی بەنزین</h2>
-     <div class="sub">بڕی پارە و بەروار بنووسە</div>
-    </div>
-   </div>
+  <div class="cols">
+   <section class="panel">
+    <div class="panel-head"><h2 id="formTitle">زیادکردنی خەرجی بەنزین</h2><div class="sub">بڕی پارە و بەروار بنووسە</div></div>
+    <form id="expenseForm">
+     <div class="form-grid">
+      <div class="field"><label>💰 بڕی پارە (دینار)</label><input type="number" id="amount" min="0" step="250" inputmode="numeric" placeholder="5000" required></div>
+      <div class="field"><label>📅 بەروار</label><input type="date" id="expenseDate" required></div>
+      <div class="field full"><label>📝 تێبینی (ئارەزوومەندانە)</label><input id="expenseNote" placeholder="وردەکارییەک بنووسە..."></div>
+     </div>
+     <div class="form-actions">
+      <button class="btn gold" type="submit" id="expenseSubmit">زیادکردنی خەرجی</button>
+      <button class="btn" type="button" id="cancelEdit" hidden>پاشگەزبوونەوە</button>
+     </div>
+    </form>
+   </section>
 
-   <form id="expenseForm">
-    <div class="form-grid">
-     <div class="field">
-      <label>💰 بڕی پارە (دینار)</label>
-      <input type="number" id="amount" min="0" step="250" placeholder="بۆ نموونە: 5000" required>
-     </div>
-     <div class="field">
-      <label>📅 بەروار</label>
-      <input type="date" id="expenseDate" required>
-     </div>
-     <div class="field full">
-      <label>📝 تێبینی (ئارەزوومەندانە)</label>
-      <input id="expenseNote" placeholder="وردەکارییەک بنووسە...">
-     </div>
-    </div>
-    <div class="form-actions">
-     <button class="btn gold" type="submit" id="expenseSubmit">زیادکردنی خەرجی</button>
-     <button class="btn" type="button" id="cancelEdit" hidden>پاشگەزبوونەوە</button>
-    </div>
-   </form>
-  </section>
-
-  <section class="panel">
-   <div class="panel-head">
-    <div>
-     <h2 id="listTitle">تۆمارەکانی بەنزین</h2>
-     <div class="sub" id="expenseCount">0 تۆمار لەم مانگەدا</div>
-    </div>
-   </div>
-   <div class="list" id="expenseList"></div>
-  </section>
+   <section class="panel">
+    <div class="panel-head"><h2 id="listTitle">تۆمارەکانی بەنزین</h2><div class="sub" id="expenseCount">0 تۆمار لەم مانگەدا</div></div>
+    <div class="list" id="expenseList"></div>
+   </section>
+  </div>
  </div>
 </section>
 
 <!-- Attendance -->
 <section class="page-section" id="page-attendance">
- <section class="panel">
-  <div class="panel-head">
-   <div><h2>🕒 کاتی کارکردن</h2><div class="sub">ڕۆژ و سەعاتی کارکردنت تۆمار بکە</div></div>
-  </div>
-  <form id="workForm">
-   <div class="form-grid">
-    <div class="field"><label>📅 بەروار</label><input type="date" id="workDate" required></div>
-    <div class="field"><label>⏱️ ژمارەی سەعاتی کار</label><input type="number" id="hours" min="0" max="24" step=".5" placeholder="8" required></div>
-    <div class="field full"><label>📝 تێبینی</label><input id="workNote" placeholder="بۆ نموونە: شەفتی ئاسایی"></div>
-   </div>
-   <div class="form-actions"><button class="btn gold" type="submit">➕ تۆمارکردنی ڕۆژی کار</button></div>
-  </form>
-  <div class="note" style="margin-top:10px">هەر بەروارێک تەنها یەک جار بۆ ڕۆژی کارکردن حساب دەکرێت.</div>
- </section>
+ <div class="cols">
+  <section class="panel">
+   <div class="panel-head"><h2>🕒 کاتی کارکردن</h2><div class="sub">ڕۆژ و سەعاتی کارکردنت تۆمار بکە</div></div>
+   <form id="workForm">
+    <div class="form-grid">
+     <div class="field"><label>📅 بەروار</label><input type="date" id="workDate" required></div>
+     <div class="field"><label>⏱️ سەعاتی کار</label><input type="number" id="hours" min="0" max="24" step=".5" inputmode="decimal" placeholder="8" required></div>
+     <div class="field full"><label>📝 تێبینی</label><input id="workNote" placeholder="بۆ نموونە: شەفتی ئاسایی"></div>
+    </div>
+    <div class="form-actions"><button class="btn gold" type="submit">تۆمارکردنی ڕۆژی کار</button></div>
+   </form>
+   <div class="note">هەر بەروارێک تەنها یەک جار بۆ ڕۆژی کارکردن حساب دەکرێت.</div>
+  </section>
+
+  <section class="panel">
+   <div class="panel-head"><h2>⏳ کاتی نەهاتن بۆ کار</h2><div class="sub">سەعاتەکانی مۆڵەت یان نەهاتن</div></div>
+   <form id="absenceForm">
+    <div class="form-grid">
+     <div class="field"><label>📅 بەروار</label><input type="date" id="absenceDate" required></div>
+     <div class="field"><label>⏱️ سەعات</label><input type="number" id="absenceHours" min=".5" max="24" step=".5" inputmode="decimal" placeholder="2" required></div>
+     <div class="field full"><label>📝 هۆکار / تێبینی</label><input id="absenceNote" placeholder="هۆکاری نەهاتن..."></div>
+    </div>
+    <div class="form-actions"><button class="btn gold" type="submit">تۆمارکردنی نەهاتن</button></div>
+   </form>
+  </section>
+ </div>
 
  <section class="panel">
-  <div class="panel-head">
-   <div><h2>⏳ کاتی نەهاتن بۆ کار</h2><div class="sub">سەعاتەکانی مۆڵەت یان نەهاتن</div></div>
-  </div>
-  <form id="absenceForm">
-   <div class="form-grid">
-    <div class="field"><label>📅 بەروار</label><input type="date" id="absenceDate" required></div>
-    <div class="field"><label>⏱️ ژمارەی سەعات</label><input type="number" id="absenceHours" min=".5" max="24" step=".5" placeholder="2" required></div>
-    <div class="field full"><label>📝 هۆکار / تێبینی</label><input id="absenceNote" placeholder="هۆکاری نەهاتن..."></div>
-   </div>
-   <div class="form-actions"><button class="btn gold" type="submit">➕ تۆمارکردنی نەهاتن</button></div>
-  </form>
- </section>
-
- <section class="panel">
-  <div class="panel-head">
-   <div><h2>📋 تۆمارەکانی کار و نەهاتن</h2><div class="sub">تەنها داتای ئەو مانگە پیشان دەدرێت</div></div>
-  </div>
+  <div class="panel-head"><h2>📋 تۆمارەکان</h2><div class="sub">تەنها داتای ئەو مانگە پیشان دەدرێت</div></div>
   <div class="tabs">
-   <button class="tab active" data-list="work">🕒 ڕۆژەکانی کار</button>
-   <button class="tab" data-list="absence">⏳ نەهاتن</button>
+   <button class="tab active" data-list="work">ڕۆژەکانی کار</button>
+   <button class="tab" data-list="absence">نەهاتن</button>
   </div>
   <div class="list" id="attendanceList"></div>
  </section>
@@ -717,95 +409,33 @@ input[type=month]{width:auto;min-width:160px;font-weight:700}
 <section class="page-section" id="page-about">
  <section class="panel">
   <div class="about-hero">
-   <div class="about-content">
-    <div class="avatar-frame">
-     <div class="avatar-placeholder">
-      <span id="avatarGlyph">👤</span>
-      <img id="developerPhoto" alt="وێنەی گەشەپێدەر">
-     </div>
-    </div>
-
-    <h2>Balen Mhamad</h2>
-    <div class="role">✦ گەشەپێدەر و دیزاینەری ئەپ ✦</div>
-
-    <p class="about-copy">
-     بەخێربێیت بۆ ئەپی حساباتی مانگانە.
-     ئەم بەرنامەیە بە ئامانجی ڕێکخستن و بەڕێوەبردنی خەرجییەکان،
-     تۆمارکردنی ڕۆژەکانی کار و بەدواداچوونی کاتی نەهاتن دروستکراوە؛
-     بە شێوازێکی ئاسان، خێرا و مۆدێرن.
-    </p>
-
-    <label class="photo-upload">
-     📷 دانانی وێنەی کەسی
-     <input type="file" id="developerPhotoInput" accept="image/*">
-    </label>
-   </div>
+   <div class="avatar-frame"><div class="avatar-placeholder"><span id="avatarGlyph">👤</span><img id="developerPhoto" alt="وێنەی گەشەپێدەر"></div></div>
+   <h2>Balen Mhamad</h2>
+   <div class="role">✦ گەشەپێدەر و دیزاینەری ئەپ ✦</div>
+   <p class="about-copy">بەخێربێیت بۆ ئەپی حساباتی مانگانە. ئەم بەرنامەیە بە ئامانجی ڕێکخستن و بەڕێوەبردنی خەرجییەکان، تۆمارکردنی ڕۆژەکانی کار و بەدواداچوونی کاتی نەهاتن دروستکراوە؛ بە شێوازێکی ئاسان، خێرا و مۆدێرن.</p>
+   <label class="photo-upload">📷 دانانی وێنەی کەسی<input type="file" id="developerPhotoInput" accept="image/*"></label>
   </div>
-
   <div class="about-cards">
-   <div class="about-mini">
-    <div class="mini-icon">⚡</div>
-    <b>ئاسان و خێرا</b>
-    <span>بەڕێوەبردنی ئاسان</span>
-   </div>
-   <div class="about-mini">
-    <div class="mini-icon">🔐</div>
-    <b>پاراستنی داتا</b>
-    <span>هەڵگرتنی ناوخۆیی</span>
-   </div>
-   <div class="about-mini">
-    <div class="mini-icon">🎨</div>
-    <b>دیزاینی مۆدێرن</b>
-    <span>ڕووکارێکی جوان</span>
-   </div>
+   <div class="about-mini"><div class="mini-icon">⚡</div><b>ئاسان و خێرا</b><span>بەڕێوەبردنی ئاسان</span></div>
+   <div class="about-mini"><div class="mini-icon">🔐</div><b>پاراستنی داتا</b><span>هەڵگرتنی ناوخۆیی</span></div>
+   <div class="about-mini"><div class="mini-icon">🎨</div><b>دیزاینی مۆدێرن</b><span>ڕووکارێکی جوان</span></div>
   </div>
  </section>
 
  <section class="panel">
-  <div class="about-info-head">
-   <div class="about-info-icon">ℹ️</div>
-   <div>
-    <h2>زانیاریی ئەپەکە</h2>
-    <div class="sub">پێناسە و تایبەتمەندییەکانی بەرنامە</div>
-   </div>
-  </div>
-
+  <div class="about-info-head"><div class="about-info-icon">ℹ️</div><div><h2>زانیاریی ئەپەکە</h2><div class="sub">پێناسە و تایبەتمەندییەکانی بەرنامە</div></div></div>
   <div class="about-detail">
-   <div class="detail-card">
-    <span class="detail-icon">📱</span>
-    <small>ناوی ئەپ</small>
-    <strong>حساباتی مانگانە</strong>
-   </div>
-   <div class="detail-card">
-    <span class="detail-icon">🏷️</span>
-    <small>وەشان</small>
-    <strong>1.3</strong>
-   </div>
-   <div class="detail-card">
-    <span class="detail-icon">💼</span>
-    <small>جۆری ئەپ</small>
-    <strong>ئامرازی ڕێکخستنی دارایی</strong>
-   </div>
-   <div class="detail-card">
-    <span class="detail-icon">💾</span>
-    <small>پاشەکەوتکردن</small>
-    <strong>ناوخۆی براوسەر + Backup</strong>
-   </div>
+   <div class="detail-card"><span class="detail-icon">📱</span><small>ناوی ئەپ</small><strong>ژمێریار</strong></div>
+   <div class="detail-card"><span class="detail-icon">🏷️</span><small>وەشان</small><strong>1.4</strong></div>
+   <div class="detail-card"><span class="detail-icon">💼</span><small>جۆری ئەپ</small><strong>ئامرازی ڕێکخستنی دارایی</strong></div>
+   <div class="detail-card"><span class="detail-icon">💾</span><small>پاشەکەوتکردن</small><strong>ناوخۆی براوسەر + Backup</strong></div>
   </div>
-
-  <div class="about-signature">
-   <strong>دروستکراوە بە خۆشەویستی ✦</strong>
-   هەموو مافەکان پارێزراون
-   <br>
-   Balen Mhamad
-  </div>
+  <div class="about-signature"><strong>دروستکراوە بە خۆشەویستی ✦</strong>هەموو مافەکان پارێزراون<br>Balen Mhamad</div>
  </section>
 </section>
 
-<div class="footer">
- داتاکانت بە شێوەی خۆکار لەناو براوسەری ئامێرەکەتدا هەڵدەگیرێن · وەشانی 1.3
-</div>
-
+<div class="footer">داتاکانت بە شێوەی خۆکار لەناو براوسەری ئامێرەکەتدا هەڵدەگیرێن · وەشانی 1.4</div>
+</main>
 </div>
 
 <script>
@@ -965,16 +595,11 @@ function render(){
  $('dailyTotal').textContent=money(categorySum('daily'))+' د.ع';
 
  $('dashboardCategories').innerHTML=Object.keys(categories).map(type=>`
-  <div class="item clickable-item" onclick="goToCategory('${type}')">
-   <div class="item-main">
-    <div class="item-badge">${categories[type].icon}</div>
-    <div>
-     <div class="item-title">${categories[type].name}</div>
-     <div class="item-meta">کلیک بکە بۆ کردنەوە و زیادکردن</div>
-    </div>
-   </div>
-   <div class="amount">${money(categorySum(type))} د.ع</div>
-  </div>
+  <button class="tile" onclick="goToCategory('${type}')">
+   <span class="ti">${categories[type].icon}</span>
+   <b>${categories[type].name}</b>
+   <span class="amt">${money(categorySum(type))} د.ع</span>
+  </button>
  `).join('');
 
  renderExpenses();
@@ -1135,16 +760,14 @@ document.querySelectorAll('.nav-item').forEach(btn=>{
 
 /* Theme */
 function applyTheme(theme){
- const allowed=['green','orange','black','blue','purple','pink','red','teal'];
- if(!allowed.includes(theme))theme='green';
+ const allowed=['black','blue','purple','green'];
+ if(!allowed.includes(theme))theme='black';
 
- if(theme==='green'){
-  document.body.removeAttribute('data-theme');
- }else{
-  document.body.dataset.theme=theme;
- }
+ document.body.dataset.theme=theme;
 
  $('themeSelect').value=theme;
+ const m=document.querySelector('meta[name=theme-color]');
+ if(m)m.content=getComputedStyle(document.body).getPropertyValue('--bg').trim()||m.content;
  localStorage.setItem(THEME_KEY,theme);
 }
 
@@ -1153,9 +776,9 @@ $('themeSelect').addEventListener('change',e=>{
 });
 
 try{
- applyTheme(localStorage.getItem(THEME_KEY)||'green');
+ applyTheme(localStorage.getItem(THEME_KEY)||'black');
 }catch(e){
- applyTheme('green');
+ applyTheme('black');
 }
 
 /* Backup export */
@@ -1250,7 +873,12 @@ $('month').onchange=()=>{
 
 render();
 
-setTimeout(()=>$('splash').classList.add('hide'),1100);
+setTimeout(()=>$('splash').classList.add('hide'),4000);
+
+/* Shortcuts */
+document.querySelectorAll('[data-go]').forEach(b=>b.addEventListener('click',()=>{
+ document.querySelector('.nav-item[data-page="'+b.dataset.go+'"]').click();
+}));
 
 /* Service Worker */
 if('serviceWorker'in navigator){

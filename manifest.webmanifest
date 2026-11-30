@@ -1,13 +1,13 @@
 {
-  "name": "حساباتی مانگانە",
-  "short_name": "حسابات",
+  "name": "ژمێریار",
+  "short_name": "ژمێریار",
   "description": "حساباتی مانگانە، خەرجی و کاتی کار و پەڕەی دەربارە",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "orientation": "portrait",
-  "background_color": "#071d1a",
-  "theme_color": "#071d1a",
+  "orientation": "any",
+  "background_color": "#1a1d29",
+  "theme_color": "#1a1d29",
   "icons": [
     {
       "src": "icons/icon-192.png",
