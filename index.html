@@ -97,6 +97,7 @@ background:radial-gradient(ellipse at 50% 30%,color-mix(in srgb,var(--gold) 18%,
 /* Tiles + stats */
 .dash-cols{display:grid;gap:0 28px}
 .tiles,.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.stats.two{grid-template-columns:repeat(2,1fr)}
 .tile{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:14px 6px;display:grid;justify-items:center;gap:4px;transition:border-color .2s,transform .2s}
 .tile:hover{border-color:var(--gold)}.tile:active{transform:scale(.97)}
 .ti{width:58px;height:58px;border-radius:20px;background:var(--surface2);display:grid;place-items:center;font-size:30px;filter:drop-shadow(0 6px 6px rgba(0,0,0,.3))}
@@ -158,11 +159,32 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
 .item-actions{grid-column:1/-1;display:flex;gap:8px;justify-content:flex-end}
 .mini{min-height:38px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:var(--surface);color:var(--muted);font-size:12px;font-weight:600}
 .mini:hover{border-color:var(--gold);color:var(--text)}.mini.del:hover{border-color:var(--danger);color:var(--danger)}
+.mini.pay{border-color:var(--gold);color:var(--gold)}
 .empty{text-align:center;color:var(--muted);padding:28px 12px;border:1.5px dashed var(--line);border-radius:26px}
 .tabs{display:flex;gap:24px;border-bottom:1px solid var(--line);margin-bottom:14px}
 .tab{background:none;border:0;padding:10px 2px;color:var(--muted);font-weight:700;position:relative}
 .tab.active{color:var(--gold)}
 .tab.active:after{content:"";position:absolute;inset-inline:0;bottom:-1px;height:3px;border-radius:3px;background:var(--gold)}
+
+/* Debts */
+.item.debt .item-actions{grid-column:1/-1;flex-wrap:wrap}
+.item.debt.done{border-color:color-mix(in srgb,var(--gold) 45%,transparent)}
+.item.debt.done .amount{color:var(--muted)}
+.debt-extra{grid-column:1/-1;display:grid;gap:6px}
+.bar{height:8px;border-radius:8px;background:var(--surface2);overflow:hidden}
+.bar i{display:block;height:100%;border-radius:8px;background:linear-gradient(90deg,var(--gold2),var(--gold));transition:width .4s}
+.debt-sum{display:flex;justify-content:space-between;gap:8px;font-size:11.5px;color:var(--muted)}
+.debt-sum b{color:var(--text);direction:ltr;unicode-bidi:isolate}
+.paid-tag{display:inline-block;margin-inline-start:6px;padding:0 10px;border-radius:999px;background:var(--gold);color:var(--ink);font-size:10.5px;font-weight:800}
+.debt-form{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:10px;padding:14px;border-radius:22px;border:1.5px dashed var(--gold)}
+.debt-form .full{grid-column:1/-1}
+.debt-form .row{display:flex;gap:10px}
+.debt-form .row .btn{flex:1;height:46px}
+.pay-hist{grid-column:1/-1;display:grid;gap:6px}
+.pay-row{display:flex;align-items:center;justify-content:space-between;gap:8px;padding:8px 14px;border-radius:18px;background:var(--surface);font-size:12.5px}
+.pay-row .amount{font-size:13px}
+.pay-row .x{background:none;border:0;color:var(--muted);font-size:12px;padding:6px}
+.pay-row .x:hover{color:var(--danger)}
 
 /* About */
 .about-hero{text-align:center;padding:10px 0 6px}
@@ -221,6 +243,74 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
 .nav-item{flex-direction:row;justify-content:flex-start;gap:12px;padding:8px 12px;font-size:14px}
 .tile{padding:20px 8px}
 }
+
+/* Budget + income */
+:root{--ok:#6fd6a0;--warn:#ffb454;--bad:#ff7a70}
+.bg-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px;border-radius:34px;border:1px solid var(--line);background:linear-gradient(160deg,var(--surface2),var(--surface));margin-bottom:16px}
+.bg-hero:before{content:"";position:absolute;width:210px;height:210px;border-radius:50%;inset-inline-start:-80px;bottom:-100px;background:color-mix(in srgb,var(--gold) 13%,transparent)}
+.ring{--p:0;--c:var(--muted);position:relative;width:132px;height:132px;border-radius:50%;display:grid;place-items:center;flex:none;background:conic-gradient(var(--c) calc(var(--p)*1%),var(--surface2) 0)}
+.ring.ok{--c:var(--ok)}.ring.warn{--c:var(--warn)}.ring.bad{--c:var(--bad)}
+.ring:after{content:"";position:absolute;inset:12px;border-radius:50%;background:var(--bg)}
+.ring-in{position:relative;z-index:1;text-align:center}
+.ring-in b{display:block;font:800 26px/1.2 "Noto Kufi Arabic",sans-serif;direction:ltr}
+.ring-in small{font-size:10.5px;color:var(--muted)}
+.bg-stats{position:relative;display:grid;gap:8px}
+.bg-stats div{display:flex;justify-content:space-between;gap:8px;padding:9px 14px;border-radius:16px;background:color-mix(in srgb,var(--bg) 62%,transparent)}
+.bg-stats small{color:var(--muted);font-size:11.5px}.bg-stats b{direction:ltr;font-size:13px}
+.bg-stats .pos b{color:var(--ok)}.bg-stats .neg b{color:var(--bad)}
+.alert{display:flex;gap:10px;align-items:flex-start;padding:12px 16px;border-radius:20px;margin-bottom:10px;font-size:12.5px;font-weight:600;border:1.5px solid;background:var(--bg)}
+.alert.ok{border-color:var(--ok);color:var(--ok)}.alert.warn{border-color:var(--warn);color:var(--warn)}.alert.bad{border-color:var(--bad);color:var(--bad)}
+.lim{padding:14px 16px;border-radius:24px;background:var(--bg);border:1px solid var(--line);margin-bottom:10px}
+.lim-top{display:flex;justify-content:space-between;align-items:center;gap:8px;font-size:13.5px;font-weight:700}
+.lim-top b{direction:ltr;font-size:12px;color:var(--muted);font-weight:600}
+.lim-bar{position:relative;height:12px;border-radius:12px;background:var(--surface2);margin:12px 0 6px}
+.lim-bar i{display:block;height:100%;border-radius:12px;background:var(--ok);transition:width .5s}
+.lim.warn .lim-bar i{background:var(--warn)}.lim.bad .lim-bar i{background:var(--bad)}
+.lim-bar u{position:absolute;top:-4px;bottom:-4px;width:2px;border-radius:2px;background:var(--text);opacity:.55;inset-inline-start:calc(var(--w)*1%)}
+.toast{position:fixed;z-index:60;inset-inline:16px;bottom:calc(90px + env(safe-area-inset-bottom));max-width:420px;margin:0 auto;padding:14px 18px;border-radius:20px;background:var(--surface2);border:1.5px solid var(--ok);font-weight:700;font-size:13px;box-shadow:0 12px 30px rgba(0,0,0,.4);animation:rise .3s both}
+.toast.warn{border-color:var(--warn)}.toast.bad{border-color:var(--bad)}
+@media(max-width:420px){.bg-hero{grid-template-columns:1fr;justify-items:center}.bg-stats{width:100%}}
+/* Report + PDF */
+.rep-total{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;border-radius:22px;color:var(--ink);background:linear-gradient(135deg,var(--gold),var(--gold2));margin-bottom:12px}
+.rep-total small{font-weight:700;opacity:.8;display:block}
+.rep-total strong{font-family:"Noto Kufi Arabic",sans-serif;font-size:22px;direction:ltr}
+.rep-cats{display:grid;gap:8px;margin-bottom:14px}
+.rep-cat{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 14px;border-radius:20px;background:var(--bg);border:1px solid var(--line)}
+.rep-cat span{font-weight:700;font-size:13px}.rep-cat em{font-style:normal;color:var(--muted);font-size:11.5px;margin-inline-start:6px}
+.rep-cat b{color:var(--gold);direction:ltr;font-size:13.5px}
+.rep-sub{font-size:13px;font-weight:700;margin:14px 4px 10px;color:var(--muted)}
+#printReport{display:none}
+@media print{
+@page{size:A4;margin:14mm}
+html,body{background:#fff!important;color:#000!important}
+body{background:#fff!important;font-size:12px;overflow:visible}
+.splash,.shell{display:none!important}
+#printReport{display:block!important;direction:rtl;font-family:"Noto Sans Arabic",Tahoma,sans-serif;color:#1d2130;line-height:1.6}
+.pr-head{display:flex;justify-content:space-between;align-items:center;background:#1a1d29;color:#fff;border-radius:14px;padding:18px 22px;border-bottom:4px solid #f7c948}
+.pr-head h1{font:800 22px "Noto Kufi Arabic",sans-serif;margin:0;color:#f7c948;-webkit-text-fill-color:#f7c948;background:none}
+.pr-head p{margin:2px 0 0;color:#c9cdd9;font-size:11.5px}
+.pr-badge{direction:ltr;text-align:left;font-size:11px;color:#c9cdd9}.pr-badge b{display:block;font-size:17px;color:#fff}
+.pr-cards{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin:14px 0}
+.pr-card{border:1px solid #e3e5ec;border-top:3px solid #f7c948;border-radius:12px;padding:10px 12px;background:#faf8f0}
+.pr-card small{display:block;color:#6b7185;font-size:10.5px}
+.pr-card b{display:block;font:800 13.5px "Noto Kufi Arabic",sans-serif;direction:ltr;text-align:right}
+.pr-card.pos b{color:#1f9d63}.pr-card.neg b{color:#d64545}
+.pr-h{font:800 14px "Noto Kufi Arabic",sans-serif;margin:18px 0 9px;padding-inline-start:10px;border-inline-start:4px solid #f7c948;color:#1a1d29}
+.pr-row{display:grid;grid-template-columns:120px 1fr 135px;gap:10px;align-items:center;margin-bottom:7px;font-size:12px}
+.pr-row small{color:#8a90a3}.pr-row b{direction:ltr;text-align:left;font-size:11.5px}
+.pr-bar{height:9px;border-radius:9px;background:#eceef4;overflow:hidden}
+.pr-bar i{display:block;height:100%;border-radius:9px;background:#e8a62a}
+.pr-bar.ok i{background:#1f9d63}.pr-bar.warn i{background:#f08a24}.pr-bar.bad i{background:#d64545}
+.pr-t{width:100%;border-collapse:collapse;font-size:11.5px}
+.pr-t th{background:#1a1d29;color:#f7c948;padding:7px 10px;text-align:start;font-weight:700}
+.pr-t td{padding:6px 10px;border-bottom:1px solid #eceef4;text-align:start}
+.pr-t tbody tr:nth-child(even) td{background:#faf8f0}
+.pr-t .n{direction:ltr;text-align:left;white-space:nowrap}
+.pr-t tr{page-break-inside:avoid}
+.pr-t tfoot td{background:#f7c948;font-weight:800;border:0}
+.pr-foot{margin-top:18px;padding-top:8px;border-top:1px dashed #c9cdd9;color:#8a90a3;font-size:10.5px;text-align:center}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+}
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
 </style>
 </head>
@@ -258,6 +348,8 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
 <nav class="nav" aria-label="مینۆی سەرەکی">
  <button class="nav-item active" data-page="dashboard"><span class="nav-ico">⌂</span><span class="nav-label">سەرەتا</span></button>
  <button class="nav-item" data-page="expenses"><span class="nav-ico">💳</span><span class="nav-label">خەرجییەکان</span></button>
+ <button class="nav-item" data-page="budget"><span class="nav-ico">🎯</span><span class="nav-label">بودجە</span></button>
+ <button class="nav-item" data-page="debts"><span class="nav-ico">💸</span><span class="nav-label">قەرز</span></button>
  <button class="nav-item" data-page="attendance"><span class="nav-ico">🕒</span><span class="nav-label">کار و کات</span></button>
  <button class="nav-item" data-page="about"><span class="nav-ico">👤</span><span class="nav-label">دەربارە</span></button>
 </nav>
@@ -276,6 +368,7 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
    <option value="green">🕌 سەوزی ئیسلامی</option>
   </select>
  </label>
+ <button class="icon-btn" id="pdfBtn" aria-label="هەناردەکردن بۆ PDF" title="PDF">📄</button>
  <button class="icon-btn" id="exportBtn" aria-label="هەناردەکردنی داتا" title="هەناردە">📥</button>
  <button class="icon-btn" id="importBtn" aria-label="گەڕاندنەوەی داتا" title="گەڕاندنەوە">📤</button>
  <input type="file" id="importFile" accept="application/json" hidden>
@@ -283,6 +376,7 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
 
 <!-- Dashboard -->
 <section class="page-section active" id="page-dashboard">
+ <div id="dashAlerts"></div>
  <div class="hero">
   <div class="hero-text">
    <small>کۆی خەرجی مانگ</small>
@@ -303,6 +397,20 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
     <div class="stat"><small>ڕۆژی کارکردن</small><strong id="workDays">0</strong><span>ڕۆژ</span></div>
     <div class="stat"><small>سەعاتی کار</small><strong id="workHours">0</strong><span>کاتژمێر</span></div>
     <div class="stat"><small>کاتی نەهاتن</small><strong id="missedHours">0</strong><span>کاتژمێر</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="sec"><h2>قەرز</h2><button class="link" data-go="debts">هەمووی</button></div>
+   <div class="stats two">
+    <div class="stat"><small>کۆی قەرزی ماوە</small><strong id="dashDebtRemaining">0</strong><span>د.ع</span></div>
+    <div class="stat"><small>قەرزی ماوە</small><strong id="dashDebtCount">0</strong><span>قەرز</span></div>
+   </div>
+  </div>
+  <div>
+   <div class="sec"><h2>داهات و بودجە</h2><button class="link" data-go="budget">هەمووی</button></div>
+   <div class="stats two">
+    <div class="stat"><small>داهاتی مانگ</small><strong id="dashIncome">0</strong><span>د.ع</span></div>
+    <div class="stat"><small>ماوەی پارە</small><strong id="dashLeft">0</strong><span>د.ع</span></div>
    </div>
   </div>
  </div>
@@ -332,6 +440,16 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
     <span class="category-arrow">←</span>
    </button>
   </div>
+
+  <section class="panel" id="reportPanel" style="margin-top:20px">
+   <div class="panel-head"><h2>📊 کۆی خەرجییەکان</h2><div class="sub" id="reportMonthLabel">—</div></div>
+   <div class="rep-total"><div><small>کۆی گشتی خەرجی ئەم مانگە</small><span id="reportCount" style="font-size:11.5px;font-weight:600">0 تۆمار</span></div><strong id="reportTotal">0 د.ع</strong></div>
+   <div class="rep-cats" id="reportCats"></div>
+   <div class="rep-sub">هەموو تۆمارەکانی ئەم مانگە</div>
+   <div class="list" id="reportList"></div>
+   <div class="form-actions"><button class="btn gold" type="button" id="exportPdfBtn">📄 هەناردەکردن بۆ PDF</button></div>
+   <div class="note">لە پەنجەرەی چاپکردن «Save as PDF / پاشەکەوتکردن وەک PDF» هەڵبژێرە.</div>
+  </section>
  </div>
 
  <div class="category-detail" id="categoryDetail">
@@ -363,6 +481,100 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
     <div class="list" id="expenseList"></div>
    </section>
   </div>
+ </div>
+</section>
+
+<!-- Budget + income -->
+<section class="page-section" id="page-budget">
+ <div class="sec" style="margin-top:4px"><div><h2>🎯 داهات و بودجە</h2><div class="sub" id="bgMonth"></div></div></div>
+ <div class="bg-hero">
+  <div class="ring" id="budRing"><div class="ring-in"><b id="budPct">0%</b><small id="budBase">بودجە دانەنراوە</small></div></div>
+  <div class="bg-stats">
+   <div><small>داهاتی مانگ</small><b id="bgIncome">0</b></div>
+   <div><small>کۆی خەرجی</small><b id="bgSpent">0</b></div>
+   <div id="bgLeftRow" class="pos"><small>ماوەی پارە</small><b id="bgLeft">0</b></div>
+  </div>
+ </div>
+ <div id="budAlerts"></div>
+ <div class="tabs">
+  <button class="tab active" data-bt="income">💵 داهات</button>
+  <button class="tab" data-bt="limits">🚦 سنووری خەرجی</button>
+ </div>
+ <div id="bt-income" class="cols">
+  <section class="panel">
+   <div class="panel-head"><h2>زیادکردنی داهات</h2><div class="sub">مووچە، پارەی زیادە یان هەر داهاتێک</div></div>
+   <form id="incomeForm">
+    <div class="form-grid">
+     <div class="field"><label>💰 بڕی داهات (دینار)</label><input type="number" id="incAmount" min="0" step="any" inputmode="numeric" placeholder="1000000" required></div>
+     <div class="field"><label>📅 بەروار</label><input type="date" id="incDate" required></div>
+     <div class="field full"><label>📝 سەرچاوە (ئارەزوومەندانە)</label><input id="incNote" placeholder="بۆ نموونە: مووچەی مانگ"></div>
+    </div>
+    <div class="form-actions"><button class="btn gold" type="submit">زیادکردنی داهات</button></div>
+   </form>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h2>داهاتەکانی ئەم مانگە</h2></div>
+   <div class="list" id="incList"></div>
+  </section>
+ </div>
+ <div id="bt-limits" class="cols" hidden>
+  <section class="panel">
+   <div class="panel-head"><h2>دانانی سنوور</h2><div class="sub">بەتاڵ بێت یان 0 = بێ سنوور</div></div>
+   <form id="budgetForm">
+    <div class="form-grid">
+     <div class="field full"><label>🎯 بودجەی گشتیی مانگانە</label><input type="number" id="bud_total" min="0" step="any" inputmode="numeric" placeholder="800000"></div>
+     <div class="field"><label>⛽ سنووری بەنزین</label><input type="number" id="bud_fuel" min="0" step="any" inputmode="numeric"></div>
+     <div class="field"><label>🍽️ سنووری خواردن</label><input type="number" id="bud_food" min="0" step="any" inputmode="numeric"></div>
+     <div class="field"><label>🧾 سنووری خەرجی ڕۆژانە</label><input type="number" id="bud_daily" min="0" step="any" inputmode="numeric"></div>
+     <div class="field"><label>🔔 ئاگادارکردنەوە لە (٪)</label><input type="number" id="bud_warn" min="1" max="99" inputmode="numeric" placeholder="80"></div>
+    </div>
+    <div class="form-actions"><button class="btn gold" type="submit">پاشەکەوتکردنی سنوور</button></div>
+   </form>
+   <div class="note">کاتێک خەرجییەکەت گەیشتە ئەم ٪یە، ئاگادارکردنەوە پیشان دەدرێت.</div>
+  </section>
+  <section class="panel">
+   <div class="panel-head"><h2>دۆخی سنوورەکان</h2><div class="sub">هێڵی باریکەکە شوێنی ئاگادارکردنەوەیە</div></div>
+   <div id="limList"></div>
+  </section>
+ </div>
+</section>
+
+<!-- Debts -->
+<section class="page-section" id="page-debts">
+ <div class="hero" style="margin-bottom:16px">
+  <div class="hero-text">
+   <small>کۆی قەرزی ماوە</small>
+   <div class="big"><span id="debtRemaining">0</span><em>د.ع</em></div>
+   <small id="debtSummaryLine">هیچ قەرزێک نییە</small>
+  </div>
+  <div class="hero-art" aria-hidden="true">💸</div>
+ </div>
+
+ <div class="cols">
+  <section class="panel">
+   <div class="panel-head"><h2 id="debtFormTitle">زیادکردنی قەرز</h2><div class="sub">قەرزی سەر خۆت تۆمار بکە</div></div>
+   <form id="debtForm">
+    <div class="form-grid">
+     <div class="field full"><label>👤 ناوی کەس</label><input id="debtPerson" placeholder="قەرزم لە کێ کردووە؟" required></div>
+     <div class="field"><label>💰 بڕی قەرز (دینار)</label><input type="number" id="debtAmount" min="0" step="any" inputmode="numeric" placeholder="100000" required></div>
+     <div class="field"><label>📅 بەرواری قەرز</label><input type="date" id="debtDate" required></div>
+     <div class="field full"><label>📝 تێبینی (ئارەزوومەندانە)</label><input id="debtNote" placeholder="وردەکارییەک بنووسە..."></div>
+    </div>
+    <div class="form-actions">
+     <button class="btn gold" type="submit" id="debtSubmit">زیادکردنی قەرز</button>
+     <button class="btn" type="button" id="debtCancel" hidden>پاشگەزبوونەوە</button>
+    </div>
+   </form>
+  </section>
+
+  <section class="panel">
+   <div class="panel-head"><h2>📒 قەرزەکان</h2><div class="sub">پێدانەوە بکە و ماوەکە خۆی کەم دەبێتەوە</div></div>
+   <div class="tabs">
+    <button class="tab active" data-debt-tab="open">ماوە</button>
+    <button class="tab" data-debt-tab="paid">دراوەتەوە</button>
+   </div>
+   <div class="list" id="debtList"></div>
+  </section>
  </div>
 </section>
 
@@ -426,7 +638,7 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
   <div class="about-info-head"><div class="about-info-icon">ℹ️</div><div><h2>زانیاریی ئەپەکە</h2><div class="sub">پێناسە و تایبەتمەندییەکانی بەرنامە</div></div></div>
   <div class="about-detail">
    <div class="detail-card"><span class="detail-icon">📱</span><small>ناوی ئەپ</small><strong>ژمێریار</strong></div>
-   <div class="detail-card"><span class="detail-icon">🏷️</span><small>وەشان</small><strong>1.4</strong></div>
+   <div class="detail-card"><span class="detail-icon">🏷️</span><small>وەشان</small><strong>1.5</strong></div>
    <div class="detail-card"><span class="detail-icon">💼</span><small>جۆری ئەپ</small><strong>ئامرازی ڕێکخستنی دارایی</strong></div>
    <div class="detail-card"><span class="detail-icon">💾</span><small>پاشەکەوتکردن</small><strong>ناوخۆی براوسەر + Backup</strong></div>
   </div>
@@ -434,18 +646,27 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
  </section>
 </section>
 
-<div class="footer">داتاکانت بە شێوەی خۆکار لەناو براوسەری ئامێرەکەتدا هەڵدەگیرێن · وەشانی 1.4</div>
+<div class="footer">داتاکانت بە شێوەی خۆکار لەناو براوسەری ئامێرەکەتدا هەڵدەگیرێن · وەشانی 1.5</div>
 </main>
 </div>
+
+<div id="printReport" aria-hidden="true"></div>
 
 <script>
 const KEY='monthly_finance_records_v1';
 const THEME_KEY='monthly_finance_theme_v1';
+/* Debts are stored under their own key so the existing data is never touched */
+const DEBT_KEY='monthly_finance_debts_v1';
 
 let data=load();
+let debts=loadDebts();
 let currentType='fuel';
 let currentList='work';
 let editingId=null;
+let debtFilter='open';
+let debtEditId=null;
+let openPay=null;
+let openHist=null;
 
 const $=id=>document.getElementById(id);
 
@@ -464,6 +685,41 @@ function load(){
 
 function save(){
  localStorage.setItem(KEY,JSON.stringify(data));
+ render();
+}
+
+/* ---------- Debts: storage ---------- */
+function normDebt(d){
+ d=d||{};
+ return {
+  id:d.id||id(),
+  person:String(d.person||''),
+  amount:Number(d.amount)||0,
+  date:d.date||'',
+  note:d.note||'',
+  payments:Array.isArray(d.payments)?d.payments.map(p=>({id:p.id||id(),amount:Number(p.amount)||0,date:p.date||''})):[]
+ };
+}
+
+function loadDebts(){
+ try{
+  const s=JSON.parse(localStorage.getItem(DEBT_KEY));
+  return Array.isArray(s)?s.map(normDebt):[];
+ }catch(e){
+  return [];
+ }
+}
+
+function persistDebts(){
+ try{
+  localStorage.setItem(DEBT_KEY,JSON.stringify(debts));
+ }catch(e){
+  alert('پاشەکەوتکردنی قەرز سەرکەوتوو نەبوو');
+ }
+}
+
+function saveDebts(){
+ persistDebts();
  render();
 }
 
@@ -604,6 +860,9 @@ function render(){
 
  renderExpenses();
  renderAttendance();
+ renderDebts();
+ renderReport();
+ renderBudget();
 }
 
 function renderAttendance(){
@@ -628,6 +887,82 @@ function renderAttendance(){
   </div>
  `).join('')
  :'<div class="empty">هیچ تۆمارێک بۆ ئەم مانگە نییە</div>';
+}
+
+/* ---------- Debts: calculations + rendering ---------- */
+function debtPaid(d){return d.payments.reduce((s,p)=>s+Number(p.amount||0),0)}
+function debtRemain(d){return Math.max(0,Number(d.amount||0)-debtPaid(d))}
+
+function renderDebts(){
+ const totalRemain=debts.reduce((s,d)=>s+debtRemain(d),0);
+ const activeCount=debts.filter(d=>debtRemain(d)>0).length;
+ const paidCount=debts.length-activeCount;
+
+ $('debtRemaining').textContent=money(totalRemain);
+ $('dashDebtRemaining').textContent=money(totalRemain);
+ $('dashDebtCount').textContent=activeCount;
+ $('debtSummaryLine').textContent=debts.length
+  ?(activeCount+' قەرزی ماوە · '+paidCount+' دراوەتەوە')
+  :'هیچ قەرزێک نییە';
+
+ const list=debts
+  .filter(d=>debtFilter==='open'?debtRemain(d)>0:debtRemain(d)<=0)
+  .slice()
+  .sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+
+ $('debtList').innerHTML=list.length
+ ?list.map(d=>{
+   const paid=debtPaid(d);
+   const remain=debtRemain(d);
+   const pct=d.amount>0?Math.min(100,Math.round(paid/d.amount*100)):100;
+   const done=remain<=0;
+   const pays=d.payments.slice().sort((a,b)=>(b.date||'').localeCompare(a.date||''));
+
+   const payForm=openPay===d.id?`
+    <form class="debt-form" onsubmit="payDebt(event,'${d.id}')">
+     <div class="field"><label>💰 بڕی پێدانەوە</label><input type="number" id="payAmount" min="0" step="any" inputmode="numeric" placeholder="${remain}" required></div>
+     <div class="field"><label>📅 بەروار</label><input type="date" id="payDate" value="${today()}" required></div>
+     <div class="row full">
+      <button class="btn gold" type="submit">تۆمارکردنی پێدانەوە</button>
+      <button class="btn" type="button" onclick="fillRemain(${remain})">هەموو ماوە</button>
+     </div>
+    </form>`:'';
+
+   const hist=openHist===d.id?`
+    <div class="pay-hist">
+     ${pays.length?pays.map(p=>`
+      <div class="pay-row">
+       <span>${esc(p.date)}</span>
+       <span class="amount">${money(p.amount)} د.ع</span>
+       <button class="x" onclick="delPayment('${d.id}','${p.id}')">سڕینەوە</button>
+      </div>`).join(''):'<div class="empty" style="padding:14px">هێشتا هیچ پێدانەوەیەک نییە</div>'}
+    </div>`:'';
+
+   return `
+   <div class="item debt ${done?'done':''}">
+    <div class="item-main">
+     <div class="item-badge">${done?'✅':'💸'}</div>
+     <div>
+      <div class="item-title">${esc(d.person||'بێ ناو')}${done?'<span class="paid-tag">دراوەتەوە</span>':''}</div>
+      <div class="item-meta">${esc(d.date)}${d.note?' · '+esc(d.note):''}</div>
+     </div>
+    </div>
+    <div class="amount">${money(remain)} د.ع</div>
+    <div class="debt-extra">
+     <div class="bar"><i style="width:${pct}%"></i></div>
+     <div class="debt-sum"><span>کۆی قەرز: <b>${money(d.amount)}</b></span><span>دراوەتەوە: <b>${money(paid)}</b></span></div>
+    </div>
+    ${payForm}
+    ${hist}
+    <div class="item-actions">
+     ${done?'':`<button class="mini pay" onclick="togglePay('${d.id}')">${openPay===d.id?'داخستن':'پێدانەوە'}</button>`}
+     <button class="mini" onclick="toggleHist('${d.id}')">${openHist===d.id?'داخستنی مێژوو':'مێژووی پێدانەوە ('+d.payments.length+')'}</button>
+     <button class="mini" onclick="editDebt('${d.id}')">دەستکاری</button>
+     <button class="mini del" onclick="delDebt('${d.id}')">سڕینەوە</button>
+    </div>
+   </div>`;
+  }).join('')
+ :`<div class="empty">${debtFilter==='open'?'هیچ قەرزێکی ماوە نییە 🎉':'هێشتا هیچ قەرزێک تەواو نەدراوەتەوە'}</div>`;
 }
 
 function esc(s){
@@ -695,6 +1030,123 @@ window.delRecord=(key,i)=>{
   save();
  }
 };
+
+/* ---------- Debts: actions ---------- */
+function resetDebtForm(){
+ $('debtForm').reset();
+ $('debtDate').value=today();
+ $('debtSubmit').textContent='زیادکردنی قەرز';
+ $('debtFormTitle').textContent='زیادکردنی قەرز';
+ $('debtCancel').hidden=true;
+ debtEditId=null;
+}
+
+$('debtForm').onsubmit=e=>{
+ e.preventDefault();
+
+ const person=$('debtPerson').value.trim();
+ const amount=Number($('debtAmount').value);
+ const date=$('debtDate').value;
+ const note=$('debtNote').value.trim();
+
+ if(!person||!date||!(amount>0))return;
+
+ if(debtEditId){
+  debts=debts.map(d=>d.id===debtEditId?{...d,person,amount,date,note}:d);
+ }else{
+  debts.push({id:id(),person,amount,date,note,payments:[]});
+  debtFilter='open';
+  document.querySelectorAll('[data-debt-tab]').forEach(x=>x.classList.toggle('active',x.dataset.debtTab==='open'));
+ }
+
+ resetDebtForm();
+ saveDebts();
+};
+
+$('debtCancel').onclick=resetDebtForm;
+
+window.editDebt=i=>{
+ const d=debts.find(x=>x.id===i);
+ if(!d)return;
+
+ debtEditId=i;
+ $('debtPerson').value=d.person;
+ $('debtAmount').value=d.amount;
+ $('debtDate').value=d.date;
+ $('debtNote').value=d.note||'';
+ $('debtSubmit').textContent='پاشەکەوتکردنی گۆڕانکاری';
+ $('debtFormTitle').textContent='دەستکاریکردنی قەرز';
+ $('debtCancel').hidden=false;
+
+ window.scrollTo({top:0,behavior:'smooth'});
+};
+
+window.delDebt=i=>{
+ if(confirm('دڵنیایت لە سڕینەوەی ئەم قەرزە و هەموو پێدانەوەکانی؟')){
+  debts=debts.filter(x=>x.id!==i);
+  if(openPay===i)openPay=null;
+  if(openHist===i)openHist=null;
+  if(debtEditId===i)resetDebtForm();
+  saveDebts();
+ }
+};
+
+window.togglePay=i=>{
+ openPay=openPay===i?null:i;
+ renderDebts();
+};
+
+window.toggleHist=i=>{
+ openHist=openHist===i?null:i;
+ renderDebts();
+};
+
+window.fillRemain=n=>{
+ const el=$('payAmount');
+ if(el)el.value=n;
+};
+
+window.payDebt=(e,i)=>{
+ e.preventDefault();
+
+ const d=debts.find(x=>x.id===i);
+ if(!d)return;
+
+ let amount=Number($('payAmount').value);
+ const date=$('payDate').value;
+ if(!(amount>0)||!date)return;
+
+ const remain=debtRemain(d);
+ if(amount>remain){
+  amount=remain;
+  alert('بڕەکە لە ماوەی قەرز زیاترە؛ بەقەدەر ماوەکە تۆمار کرا');
+ }
+
+ d.payments.push({id:id(),amount,date});
+ openPay=null;
+ saveDebts();
+};
+
+window.delPayment=(debtId,payId)=>{
+ const d=debts.find(x=>x.id===debtId);
+ if(!d)return;
+
+ if(confirm('دڵنیایت لە سڕینەوەی ئەم پێدانەوەیە؟')){
+  d.payments=d.payments.filter(p=>p.id!==payId);
+  saveDebts();
+ }
+};
+
+document.querySelectorAll('[data-debt-tab]').forEach(b=>{
+ b.onclick=()=>{
+  document.querySelectorAll('[data-debt-tab]').forEach(x=>x.classList.remove('active'));
+  b.classList.add('active');
+  debtFilter=b.dataset.debtTab;
+  openPay=null;
+  openHist=null;
+  renderDebts();
+ };
+});
 
 /* Attendance */
 $('workForm').onsubmit=e=>{
@@ -781,10 +1233,13 @@ try{
  applyTheme('black');
 }
 
-/* Backup export */
+/* Backup export (now includes debts) */
 $('exportBtn').onclick=()=>{
  const backup={
   ...data,
+  debts,
+  income,
+  budget,
   backupDate:new Date().toISOString(),
   appName:'حساباتی مانگانە'
  };
@@ -797,7 +1252,7 @@ $('exportBtn').onclick=()=>{
  URL.revokeObjectURL(a.href);
 };
 
-/* Backup import */
+/* Backup import (old backups without debts keep current debts) */
 $('importBtn').onclick=()=>$('importFile').click();
 
 $('importFile').onchange=async e=>{
@@ -817,6 +1272,13 @@ $('importFile').onchange=async e=>{
     work:d.work,
     absence:d.absence
    };
+   if(Array.isArray(d.debts)){
+    debts=d.debts.map(normDebt);
+    persistDebts();
+   }
+   if(Array.isArray(d.income))income=d.income.map(x=>({id:x.id||id(),amount:Number(x.amount)||0,date:x.date||'',note:x.note||''}));
+   if(d.budget&&typeof d.budget==='object')budget=Object.assign({total:0,fuel:0,food:0,daily:0,warn:80},d.budget);
+   persistFin();fillBudgetForm();
    save();
    alert('داتا بە سەرکەوتوویی گەڕێندرایەوە');
   }
@@ -863,9 +1325,183 @@ try{
  }
 }catch(e){}
 
+
+/* ---------- Expense report + PDF ---------- */
+function monthExpenses(){
+ return data.expenses.filter(inMonth).slice().sort((a,b)=>(a.date||'').localeCompare(b.date||''));
+}
+
+function renderReport(){
+ const ex=monthExpenses();
+ const total=ex.reduce((s,x)=>s+Number(x.amount||0),0);
+
+ $('reportMonthLabel').textContent='مانگی '+selectedMonth();
+ $('reportTotal').textContent=money(total)+' د.ع';
+ $('reportCount').textContent=ex.length+' تۆمار';
+
+ $('reportCats').innerHTML=Object.keys(categories).map(t=>{
+  const c=ex.filter(x=>x.type===t);
+  return `<div class="rep-cat"><span>${categories[t].icon} ${categories[t].name}<em>${c.length} تۆمار</em></span><b>${money(categorySum(t))} د.ع</b></div>`;
+ }).join('');
+
+ $('reportList').innerHTML=ex.length
+  ?ex.slice().reverse().map(x=>`
+   <div class="item" style="grid-template-columns:minmax(0,1fr) auto">
+    <div class="item-main">
+     <div class="item-badge">${categories[x.type]?.icon||'🧾'}</div>
+     <div>
+      <div class="item-title">${esc(x.note||categories[x.type]?.name||'خەرجی')}</div>
+      <div class="item-meta">${esc(x.date)} · ${categories[x.type]?.name||''}</div>
+     </div>
+    </div>
+    <div class="amount">${money(x.amount)} د.ع</div>
+   </div>`).join('')
+  :'<div class="empty">هیچ خەرجییەک بۆ ئەم مانگە نییە</div>';
+}
+
+function buildPrintReport(){
+ const ex=monthExpenses();
+ const total=ex.reduce((s,x)=>s+Number(x.amount||0),0);
+ const incSum=income.filter(inMonth).reduce((s,x)=>s+Number(x.amount||0),0);
+ const left=incSum-total;
+ const debtLeft=debts.reduce((s,d)=>s+debtRemain(d),0);
+ const catRows=Object.keys(categories).map(t=>{
+  const sum=categorySum(t),n=ex.filter(x=>x.type===t).length,p=total>0?Math.round(sum/total*100):0;
+  return `<div class="pr-row"><span>${categories[t].icon} ${categories[t].name} <small>(${n})</small></span><div class="pr-bar"><i style="width:${p}%"></i></div><b>${money(sum)} د.ع · ${p}٪</b></div>`;
+ }).join('');
+ const {items}=budgetItems();
+ const limRows=items.map(i=>`<div class="pr-row"><span>${i.icon} ${i.name}</span><div class="pr-bar ${i.lv}"><i style="width:${Math.min(100,i.pct)}%"></i></div><b>${money(i.spent)} / ${money(i.limit)}</b></div>`).join('');
+ const rows=ex.map((x,i)=>`<tr><td class="n">${i+1}</td><td class="n">${esc(x.date)}</td><td>${categories[x.type]?.icon||''} ${categories[x.type]?.name||''}</td><td>${esc(x.note||'—')}</td><td class="n">${money(x.amount)} د.ع</td></tr>`).join('');
+
+ $('printReport').innerHTML=`
+  <div class="pr-head">
+   <div><h1>◈ ژمێریار</h1><p>ڕاپۆرتی مانگانەی خەرجی و بودجە</p></div>
+   <div class="pr-badge">مانگ<b>${esc(selectedMonth())}</b></div>
+  </div>
+  <div class="pr-cards">
+   <div class="pr-card"><small>داهاتی مانگ</small><b>${money(incSum)} د.ع</b></div>
+   <div class="pr-card"><small>کۆی خەرجی</small><b>${money(total)} د.ع</b></div>
+   <div class="pr-card ${left<0?'neg':'pos'}"><small>ماوەی پارە</small><b>${money(left)} د.ع</b></div>
+   <div class="pr-card"><small>قەرزی ماوە</small><b>${money(debtLeft)} د.ع</b></div>
+  </div>
+  <div class="pr-h">خەرجی بەپێی بەش</div>
+  ${catRows}
+  ${items.length?`<div class="pr-h">سنووری خەرجی</div>${limRows}`:''}
+  <div class="pr-h">وردەکاری خەرجییەکان</div>
+  ${ex.length?`<table class="pr-t">
+   <thead><tr><th class="n">#</th><th class="n">بەروار</th><th>بەش</th><th>تێبینی</th><th class="n">بڕ</th></tr></thead>
+   <tbody>${rows}</tbody>
+   <tfoot><tr><td colspan="4">کۆی گشتی (${ex.length} تۆمار)</td><td class="n">${money(total)} د.ع</td></tr></tfoot>
+  </table>`:'<p>هیچ خەرجییەک بۆ ئەم مانگە تۆمار نەکراوە.</p>'}
+  <div class="pr-foot">دروستکراوە بە ژمێریار · ${today()}</div>
+ `;
+}
+
+const doPdf=()=>{
+ buildPrintReport();
+ const oldTitle=document.title;
+ document.title='ژمێریار-خەرجی-'+selectedMonth();
+ setTimeout(()=>{
+  window.print();
+  document.title=oldTitle;
+ },150);
+};
+$('exportPdfBtn').onclick=doPdf;
+$('pdfBtn').onclick=doPdf;
+
+/* ---------- Income + budget limits ---------- */
+const INC_KEY='monthly_finance_income_v1',BUD_KEY='monthly_finance_budget_v1';
+function readJ(k,f){try{const v=JSON.parse(localStorage.getItem(k));return v??f}catch(e){return f}}
+let income=readJ(INC_KEY,[]);if(!Array.isArray(income))income=[];
+let budget=Object.assign({total:0,fuel:0,food:0,daily:0,warn:80},readJ(BUD_KEY,{}));
+let lastLv={};
+function persistFin(){try{localStorage.setItem(INC_KEY,JSON.stringify(income));localStorage.setItem(BUD_KEY,JSON.stringify(budget))}catch(e){alert('پاشەکەوتکردن سەرکەوتوو نەبوو')}}
+function lvl(p){return p>=100?'bad':p>=budget.warn?'warn':'ok'}
+function toast(msg,l){
+ const t=document.createElement('div');t.className='toast '+(l||'ok');t.textContent=msg;
+ document.body.appendChild(t);setTimeout(()=>t.remove(),4800);
+}
+function budgetItems(){
+ const spentAll=data.expenses.filter(inMonth).reduce((s,x)=>s+Number(x.amount||0),0);
+ const items=[];
+ if(budget.total>0)items.push({k:'total',name:'بودجەی گشتی',icon:'🎯',limit:budget.total,spent:spentAll});
+ Object.keys(categories).forEach(t=>{if(budget[t]>0)items.push({k:t,name:categories[t].name,icon:categories[t].icon,limit:budget[t],spent:categorySum(t)})});
+ items.forEach(i=>{i.pct=i.spent/i.limit*100;i.lv=lvl(i.pct)});
+ return {items,spentAll};
+}
+function alertsHTML(items,quiet){
+ const a=items.filter(i=>i.lv!=='ok');
+ if(!a.length)return(items.length&&!quiet)?'<div class="alert ok">✅ هەموو خەرجییەکانت لەناو سنووردان</div>':'';
+ return a.map(i=>i.lv==='bad'
+  ?`<div class="alert bad">🚨 <span>${i.name}: ${i.spent>i.limit?'سنوورەکەت تێپەڕاندووە بە '+money(i.spent-i.limit)+' د.ع':'گەیشتیتە سنوورەکە'}</span></div>`
+  :`<div class="alert warn">⚠️ <span>${i.name}: ${Math.round(i.pct)}٪ی سنوورەکەت بەکارهێناوە · ${money(i.limit-i.spent)} د.ع ماوە</span></div>`).join('');
+}
+function renderBudget(){
+ const m=selectedMonth();
+ const inc=income.filter(inMonth);
+ const incSum=inc.reduce((s,x)=>s+Number(x.amount||0),0);
+ const {items,spentAll}=budgetItems();
+ const left=incSum-spentAll;
+ $('bgMonth').textContent='مانگی '+m;
+ $('bgIncome').textContent=money(incSum)+' د.ع';
+ $('bgSpent').textContent=money(spentAll)+' د.ع';
+ $('bgLeft').textContent=money(left)+' د.ع';
+ $('bgLeftRow').className=left<0?'neg':'pos';
+ const base=budget.total>0?budget.total:incSum;
+ const p=base>0?Math.round(spentAll/base*100):0;
+ $('budPct').textContent=p+'%';
+ $('budBase').textContent=budget.total>0?'لە بودجە':(incSum>0?'لە داهات':'بودجە دانەنراوە');
+ $('budRing').style.setProperty('--p',Math.min(100,p));
+ $('budRing').className='ring '+(base>0?lvl(p):'');
+ $('budAlerts').innerHTML=alertsHTML(items);
+ $('dashAlerts').innerHTML=alertsHTML(items,true);
+ $('dashIncome').textContent=money(incSum);
+ $('dashLeft').textContent=money(left);
+ $('limList').innerHTML=items.length?items.map(i=>`
+  <div class="lim ${i.lv}">
+   <div class="lim-top"><span>${i.icon} ${i.name}</span><b>${money(i.spent)} / ${money(i.limit)} د.ع</b></div>
+   <div class="lim-bar"><i style="width:${Math.min(100,i.pct)}%"></i><u style="--w:${budget.warn}"></u></div>
+   <small class="sub">${Math.round(i.pct)}٪ بەکارهاتووە · ${i.limit>=i.spent?money(i.limit-i.spent)+' د.ع ماوە':'تێپەڕیوە بە '+money(i.spent-i.limit)+' د.ع'}</small>
+  </div>`).join(''):'<div class="empty">هێشتا هیچ سنوورێکت دانەناوە</div>';
+ $('incList').innerHTML=inc.length?inc.slice().sort((a,b)=>b.date.localeCompare(a.date)).map(x=>`
+  <div class="item">
+   <div class="item-main"><div class="item-badge">💵</div><div><div class="item-title">${esc(x.note||'داهات')}</div><div class="item-meta">${esc(x.date)}</div></div></div>
+   <div class="amount">+${money(x.amount)} د.ع</div>
+   <div class="item-actions"><button class="mini del" onclick="delIncome('${x.id}')">سڕینەوە</button></div>
+  </div>`).join(''):'<div class="empty">هیچ داهاتێک بۆ ئەم مانگە نییە</div>';
+ items.forEach(i=>{
+  const key=m+i.k,rank={ok:0,warn:1,bad:2}[i.lv];
+  if(lastLv[key]!==undefined&&rank>lastLv[key])toast(i.lv==='bad'?'🚨 '+i.name+': سنوورەکە تەواو بوو!':'⚠️ '+i.name+': نزیک بوویتەوە لە سنوورەکە ('+Math.round(i.pct)+'٪)',i.lv);
+  lastLv[key]=rank;
+ });
+}
+function fillBudgetForm(){
+ ['total','fuel','food','daily'].forEach(k=>$('bud_'+k).value=budget[k]||'');
+ $('bud_warn').value=budget.warn;
+}
+$('incomeForm').onsubmit=e=>{
+ e.preventDefault();
+ income.push({id:id(),amount:Number($('incAmount').value)||0,date:$('incDate').value,note:$('incNote').value.trim()});
+ persistFin();e.target.reset();$('incDate').value=today();render();
+};
+window.delIncome=i=>{if(confirm('ئەم داهاتە بسڕدرێتەوە؟')){income=income.filter(x=>x.id!==i);persistFin();render();}};
+$('budgetForm').onsubmit=e=>{
+ e.preventDefault();
+ ['total','fuel','food','daily'].forEach(k=>budget[k]=Math.max(0,Number($('bud_'+k).value)||0));
+ budget.warn=Math.min(99,Math.max(1,Number($('bud_warn').value)||80));
+ persistFin();render();toast('✅ سنووری خەرجی پاشەکەوت کرا','ok');
+};
+document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{
+ document.querySelectorAll('[data-bt]').forEach(x=>x.classList.toggle('active',x===b));
+ $('bt-income').hidden=b.dataset.bt!=='income';
+ $('bt-limits').hidden=b.dataset.bt!=='limits';
+});
+$('incDate').value=today();
+fillBudgetForm();
+
 /* Initial setup */
 $('month').value=today().slice(0,7);
-['expenseDate','workDate','absenceDate'].forEach(x=>$(x).value=today());
+['expenseDate','workDate','absenceDate','debtDate'].forEach(x=>$(x).value=today());
 
 $('month').onchange=()=>{
  render();
