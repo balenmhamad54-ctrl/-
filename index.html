@@ -244,24 +244,14 @@ input::-webkit-calendar-picker-indicator{cursor:pointer;opacity:.85}
 .tile{padding:20px 8px}
 }
 
-/* Calculator */
-.calc{max-width:440px;margin:0 auto;padding:16px;border-radius:36px;background:linear-gradient(160deg,var(--surface2),var(--surface));border:1px solid var(--line);box-shadow:0 20px 50px rgba(0,0,0,.35)}
-.calc-screen{direction:ltr;text-align:right;padding:18px 20px;border-radius:26px;background:var(--bg);border:1px solid var(--line);min-height:120px;display:flex;flex-direction:column;justify-content:flex-end;gap:6px;overflow:hidden;box-shadow:inset 0 4px 14px rgba(0,0,0,.35)}
-.calc-exp{color:var(--muted);font-size:17px;word-break:break-all;min-height:24px}
-.calc-res{font:800 40px/1.15 "Noto Kufi Arabic",sans-serif;word-break:break-all}
-.calc-res.err{color:var(--danger);font-size:26px}
-.calc-chips{display:flex;gap:8px;overflow-x:auto;padding:12px 2px 4px;scrollbar-width:none}
-.calc-chips::-webkit-scrollbar{display:none}
-.calc-chips button{flex:none;padding:8px 14px;border-radius:999px;border:1px solid color-mix(in srgb,var(--gold) 45%,transparent);background:color-mix(in srgb,var(--gold) 10%,transparent);color:var(--gold);font-size:12px;font-weight:700}
-.calc-keys{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px;direction:ltr}
-.ck{height:62px;border-radius:22px;border:1px solid var(--line);background:var(--surface);color:var(--text);font:700 22px "Noto Kufi Arabic",sans-serif;box-shadow:0 4px 0 rgba(0,0,0,.28);transition:transform .08s,box-shadow .08s}
-.ck:active{transform:translateY(3px);box-shadow:none}
-.ck.fn{background:var(--surface2);color:var(--muted)}
-.ck.op{background:color-mix(in srgb,var(--gold) 16%,var(--surface));color:var(--gold);font-size:26px}
-.ck.eq{background:linear-gradient(135deg,var(--gold),var(--gold2));color:var(--ink);border-color:transparent}
-.calc-h{width:100%;display:flex;justify-content:space-between;gap:10px;direction:ltr;padding:12px 16px;border-radius:18px;border:1px solid var(--line);background:var(--bg);color:var(--text);font-size:13px;text-align:left}
-.calc-h span{color:var(--muted);word-break:break-all}.calc-h b{color:var(--gold);white-space:nowrap}
-@media(max-width:480px){.nav{padding-inline:2px}.nav-item{font-size:9px}.nav-ico{width:34px;height:34px;font-size:17px}}
+@media(max-width:480px){.nav{padding-inline:2px}.nav-item{font-size:9.5px}}
+.sheet{position:fixed;inset:0;z-index:70;display:flex;align-items:flex-end;justify-content:center;background:rgba(0,0,0,.6)}
+.sheet[hidden]{display:none}
+.sheet-box{width:100%;max-width:480px;padding:24px 22px calc(22px + env(safe-area-inset-bottom));border-radius:30px 30px 0 0;background:var(--surface);border-top:2px solid var(--gold);animation:rise .3s both}
+.sheet-box h3{font-size:19px;margin-bottom:6px}
+.sheet-file{direction:ltr;text-align:right;padding:10px 14px;border-radius:14px;background:var(--bg);border:1px dashed var(--line);color:var(--gold);font-size:13px;margin:8px 0 6px;word-break:break-all}
+.sheet .btn{display:block;width:100%;text-align:center;margin-top:10px;text-decoration:none}
+.sheet .note{margin-top:14px;line-height:1.9}
 /* Budget + income */
 :root{--ok:#6fd6a0;--warn:#ffb454;--bad:#ff7a70}
 .bg-hero{position:relative;overflow:hidden;display:grid;grid-template-columns:auto 1fr;gap:20px;align-items:center;padding:22px;border-radius:34px;border:1px solid var(--line);background:linear-gradient(160deg,var(--surface2),var(--surface));margin-bottom:16px}
@@ -367,7 +357,6 @@ body{background:#fff!important;font-size:12px;overflow:visible}
  <button class="nav-item active" data-page="dashboard"><span class="nav-ico">⌂</span><span class="nav-label">سەرەتا</span></button>
  <button class="nav-item" data-page="expenses"><span class="nav-ico">💳</span><span class="nav-label">خەرجییەکان</span></button>
  <button class="nav-item" data-page="budget"><span class="nav-ico">🎯</span><span class="nav-label">بودجە</span></button>
- <button class="nav-item" data-page="calc"><span class="nav-ico">🧮</span><span class="nav-label">حاسیبە</span></button>
  <button class="nav-item" data-page="debts"><span class="nav-ico">💸</span><span class="nav-label">قەرز</span></button>
  <button class="nav-item" data-page="attendance"><span class="nav-ico">🕒</span><span class="nav-label">کار و کات</span></button>
  <button class="nav-item" data-page="about"><span class="nav-ico">👤</span><span class="nav-label">دەربارە</span></button>
@@ -498,20 +487,6 @@ body{background:#fff!important;font-size:12px;overflow:visible}
    </section>
   </div>
  </div>
-</section>
-
-<!-- Calculator -->
-<section class="page-section" id="page-calc">
- <div class="sec" style="margin-top:4px"><div><h2>🧮 حاسیبە</h2><div class="sub">بە خێرایی ژمارەکانت بژمێرە</div></div></div>
- <div class="calc">
-  <div class="calc-screen"><div class="calc-exp" id="calcExp"></div><div class="calc-res" id="calcRes">0</div></div>
-  <div class="calc-chips" id="calcChips"></div>
-  <div class="calc-keys" id="calcKeys"></div>
- </div>
- <section class="panel" style="margin-top:16px">
-  <div class="panel-head"><h2>مێژووی ژماردنەکان</h2><div class="sub">دەست لەسەر یەکێک دابنێ بۆ بەکارهێنانەوە</div></div>
-  <div class="list" id="calcHist"></div>
- </section>
 </section>
 
 <!-- Budget + income -->
@@ -678,6 +653,18 @@ body{background:#fff!important;font-size:12px;overflow:visible}
 
 <div class="footer">داتاکانت بە شێوەی خۆکار لەناو براوسەری ئامێرەکەتدا هەڵدەگیرێن · وەشانی 1.5</div>
 </main>
+</div>
+
+<div class="sheet" id="pdfSheet" hidden>
+ <div class="sheet-box">
+  <h3>✅ PDF ئامادەیە</h3>
+  <div class="sheet-file" id="pdfName"></div>
+  <a class="btn gold" id="pdfOpen" target="_blank" rel="noopener">👁️ کردنەوەی PDF ئێستا</a>
+  <a class="btn" id="pdfSave">⬇️ داگرتن بۆ مۆبایل</a>
+  <button class="btn" id="pdfShare" type="button">📤 بەشکردن / Save to Files</button>
+  <p class="note">«داگرتن» لە ئەندرۆید فایلەکە دەنێرێتە فۆڵدەری <b>Downloads (داونلۆدەکان)</b> لە ئەپی Files. لە ئایفۆن «بەشکردن» بەکاربهێنە و <b>Save to Files</b> هەڵبژێرە.</p>
+  <button class="btn" id="pdfClose" type="button">داخستن</button>
+ </div>
 </div>
 
 <div id="printReport" aria-hidden="true"></div>
@@ -893,7 +880,6 @@ function render(){
  renderDebts();
  renderReport();
  renderBudget();
- renderCalc();
 }
 
 function renderAttendance(){
@@ -1446,23 +1432,25 @@ function makePdf(cvs){
  return new Blob(parts,{type:'application/pdf'});
 }
 
-async function savePdf(blob,name){
- const ios=/iPad|iPhone|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+let pdfUrl=null;
+function showPdfSheet(blob,name){
+ if(pdfUrl)URL.revokeObjectURL(pdfUrl);
+ pdfUrl=URL.createObjectURL(blob);
  const file=new File([blob],name,{type:'application/pdf'});
- if(ios&&navigator.canShare&&navigator.canShare({files:[file]})){
-  try{await navigator.share({files:[file],title:name});toast('📄 لە پەنجەرەی Share «Save to Files» هەڵبژێرە','warn');return}
-  catch(e){if(e&&e.name==='AbortError')return}
- }
- const url=URL.createObjectURL(blob),a=document.createElement('a');
- a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
- setTimeout(()=>URL.revokeObjectURL(url),60000);
- toast('✅ PDF دابەزی: فۆڵدەری Downloads / داونلۆدەکان · '+name,'ok');
+ $('pdfName').textContent=name;
+ $('pdfOpen').href=pdfUrl;
+ $('pdfSave').href=pdfUrl;$('pdfSave').download=name;
+ $('pdfShare').hidden=!(navigator.canShare&&navigator.canShare({files:[file]}));
+ $('pdfShare').onclick=async()=>{try{await navigator.share({files:[file],title:name})}catch(e){}};
+ $('pdfSheet').hidden=false;
 }
+$('pdfClose').onclick=()=>{$('pdfSheet').hidden=true};
+$('pdfSheet').onclick=e=>{if(e.target.id==='pdfSheet')$('pdfSheet').hidden=true};
 
 const doPdf=async()=>{
  try{
   if(document.fonts&&document.fonts.ready)await document.fonts.ready;
-  await savePdf(makePdf(pdfCanvasPages()),'khargi-'+selectedMonth()+'.pdf');
+  showPdfSheet(makePdf(pdfCanvasPages()),'khargi-'+selectedMonth()+'.pdf');
  }catch(e){
   console.error(e);
   buildPrintReport();window.print();
@@ -1560,68 +1548,6 @@ document.querySelectorAll('[data-bt]').forEach(b=>b.onclick=()=>{
 });
 $('incDate').value=today();
 fillBudgetForm();
-
-/* ---------- Calculator ---------- */
-let calcExp='',calcHist=[],calcErr=false;
-const CALC_OPS='+-×÷';
-function calcEval(str){
- const t=str.match(/\d+\.?\d*|\.\d+|[+\-×÷%]/g)||[];let i=0;
- const num=()=>{if(t[i]==='-'){i++;return -num()}const v=parseFloat(t[i++]);if(isNaN(v))throw 0;if(t[i]==='%'){i++;return v/100}return v};
- const term=()=>{let v=num();while(t[i]==='×'||t[i]==='÷'){const o=t[i++],r=num();v=o==='×'?v*r:v/r}return v};
- const ex=()=>{let v=term();while(t[i]==='+'||t[i]==='-'){const o=t[i++],r=term();v=o==='+'?v+r:v-r}return v};
- const r=ex();if(i<t.length||!isFinite(r))throw 0;return r;
-}
-const fmtNum=r=>Number(r).toLocaleString('en-US',{maximumFractionDigits:8});
-function calcShow(){
- const res=$('calcRes');
- $('calcExp').textContent=calcExp.replace(/([+\-×÷])/g,' $1 ').trim();
- res.classList.toggle('err',calcErr);
- if(calcErr){res.textContent='هەڵە';return}
- let v='';
- if(calcExp){try{const r=calcEval(calcExp);v=fmtNum(r)}catch(e){}}
- res.textContent=v||(calcExp?calcExp.split(/[+\-×÷]/).pop()||'0':'0');
-}
-function calcPress(k){
- calcErr=false;
- const last=calcExp.slice(-1);
- if(k==='AC')calcExp='';
- else if(k==='DEL')calcExp=calcExp.slice(0,-1);
- else if(k==='='){
-  if(!calcExp)return;
-  try{const r=calcEval(calcExp);calcHist.unshift({e:calcExp,r});calcHist=calcHist.slice(0,6);calcExp=String(+r.toFixed(8));renderCalc()}
-  catch(e){calcErr=true}
- }
- else if(k==='%'){if(!calcExp||CALC_OPS.includes(last)||last==='%')return;calcExp+=k}
- else if(CALC_OPS.includes(k)){
-  if(!calcExp&&k!=='-')return;
-  if(CALC_OPS.includes(last))calcExp=calcExp.slice(0,-1);
-  if(last==='%'||calcExp||k==='-')calcExp+=k;
- }
- else if(k==='.'){const n=calcExp.split(/[+\-×÷%]/).pop();if(n.includes('.'))return;calcExp+=n===''?'0.':'.'}
- else{if(last==='%')calcExp+='×';calcExp+=k}
- calcShow();
-}
-function renderCalc(){
- const sp=monthExpenses().reduce((a,x)=>a+Number(x.amount||0),0);
- const inc=income.filter(inMonth).reduce((a,x)=>a+Number(x.amount||0),0);
- $('calcChips').innerHTML=[['کۆی خەرجی مانگ',sp],['داهاتی مانگ',inc],['ماوەی پارە',inc-sp]]
-  .map(c=>`<button type="button" data-v="${Math.round(c[1])}">${c[0]}: ${money(Math.round(c[1]))}</button>`).join('');
- $('calcChips').querySelectorAll('button').forEach(b=>b.onclick=()=>{
-  calcErr=false;calcExp=calcExp.replace(/[\d.]+$/,'')+b.dataset.v;calcShow();
- });
- $('calcHist').innerHTML=calcHist.length?calcHist.map((h,i)=>`<button type="button" class="calc-h" data-i="${i}"><span>${h.e.replace(/([+\-×÷])/g,' $1 ').trim()}</span><b>= ${fmtNum(h.r)}</b></button>`).join(''):'<div class="empty">هێشتا هیچ ژماردنێکت نەکردووە</div>';
- $('calcHist').querySelectorAll('.calc-h').forEach(b=>b.onclick=()=>{calcErr=false;calcExp=String(+calcHist[b.dataset.i].r.toFixed(8));calcShow()});
-}
-$('calcKeys').innerHTML=['AC','DEL','%','÷','7','8','9','×','4','5','6','-','1','2','3','+','00','0','.','=']
- .map(k=>`<button type="button" class="ck ${'AC DEL %'.split(' ').includes(k)?'fn':'÷×-+'.includes(k)?'op':k==='='?'eq':''}" data-k="${k}">${k==='DEL'?'⌫':k==='-'?'−':k}</button>`).join('');
-$('calcKeys').onclick=e=>{const b=e.target.closest('[data-k]');if(b)calcPress(b.dataset.k)};
-document.addEventListener('keydown',e=>{
- if(!$('page-calc').classList.contains('active')||e.target.matches('input,textarea,select')||e.ctrlKey||e.metaKey)return;
- const m={'*':'×','x':'×','/':'÷','Enter':'=','Backspace':'DEL','Escape':'AC'};
- const k=m[e.key]||e.key;
- if(/^[0-9.+\-×÷%=]$|^(AC|DEL)$/.test(k)){e.preventDefault();calcPress(k)}
-});
-calcShow();
 
 /* Initial setup */
 $('month').value=today().slice(0,7);
