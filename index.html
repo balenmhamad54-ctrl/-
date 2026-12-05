@@ -448,7 +448,7 @@ body{background:#fff!important;font-size:12px;overflow:visible}
    <div class="rep-sub">هەموو تۆمارەکانی ئەم مانگە</div>
    <div class="list" id="reportList"></div>
    <div class="form-actions"><button class="btn gold" type="button" id="exportPdfBtn">📄 هەناردەکردن بۆ PDF</button></div>
-   <div class="note">لە پەنجەرەی چاپکردن «Save as PDF / پاشەکەوتکردن وەک PDF» هەڵبژێرە.</div>
+   <div class="note">PDFـەکە ڕاستەوخۆ دادەبەزێت، یان لە مۆبایل پەنجەرەی بەشکردن (Share) دەکرێتەوە بۆ پاشەکەوتکردن.</div>
   </section>
  </div>
 
@@ -1397,14 +1397,98 @@ function buildPrintReport(){
  `;
 }
 
-const doPdf=()=>{
- buildPrintReport();
- const oldTitle=document.title;
- document.title='ژمێریار-خەرجی-'+selectedMonth();
- setTimeout(()=>{
-  window.print();
-  document.title=oldTitle;
- },150);
+function pdfCanvasPages(){
+ const W=1240,H=1754,M=70,R=W-M,L=M,F='"Noto Kufi Arabic","Noto Sans Arabic",Tahoma,Arial,sans-serif';
+ const pages=[];let c,x,y;
+ const newPage=()=>{c=document.createElement('canvas');c.width=W;c.height=H;x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,W,H);x.direction='rtl';pages.push(c);y=M};
+ const T=(t,a,b,o={})=>{x.font=`${o.w||'400'} ${o.size||26}px ${F}`;x.fillStyle=o.col||'#1d2130';x.textAlign=o.al||'right';x.textBaseline='middle';x.fillText(String(t),a,b,o.mw)};
+ const B=(a,b,w,h,r,col)=>{x.fillStyle=col;x.beginPath();x.roundRect?x.roundRect(a,b,w,h,r):x.rect(a,b,w,h);x.fill()};
+ const need=h=>{if(y+h>H-M-50)newPage()};
+ const H2=t=>{need(110);B(R-8,y,8,40,4,'#f7c948');T(t,R-26,y+20,{size:30,w:'800',col:'#1a1d29'});y+=66};
+ const bar=(label,txt,p,col)=>{need(56);T(label,R,y+23,{size:24,mw:290});const bw=520,bx=L+330;B(bx,y+13,bw,20,10,'#eceef4');const fw=Math.max(0,Math.min(1,p))*bw;if(fw>0)B(bx+bw-fw,y+13,fw,20,10,col);T(txt,L,y+23,{al:'left',size:22,mw:310});y+=54};
+
+ const ex=monthExpenses(),total=ex.reduce((a,v)=>a+Number(v.amount||0),0);
+ const incSum=income.filter(inMonth).reduce((a,v)=>a+Number(v.amount||0),0),left=incSum-total;
+ const debtLeft=debts.reduce((a,d)=>a+debtRemain(d),0);
+ const d=' د.ع',colOf={ok:'#1f9d63',warn:'#f08a24',bad:'#d64545'};
+
+ newPage();
+ B(M,y,W-2*M,150,26,'#1a1d29');B(M,y+142,W-2*M,8,4,'#f7c948');
+ T('ژمێریار',R-34,y+54,{size:46,w:'800',col:'#f7c948'});
+ T('ڕاپۆرتی مانگانەی خەرجی و بودجە',R-34,y+106,{size:24,col:'#c9cdd9'});
+ T(selectedMonth(),L+34,y+75,{al:'left',size:38,w:'800',col:'#fff'});
+ y+=190;
+
+ const cards=[['داهاتی مانگ',money(incSum)+d,'#1d2130'],['کۆی خەرجی',money(total)+d,'#1d2130'],['ماوەی پارە',money(left)+d,left<0?'#d64545':'#1f9d63'],['قەرزی ماوە',money(debtLeft)+d,'#1d2130']];
+ const cw=(W-2*M-3*14)/4;
+ cards.forEach((k,i)=>{const cx=R-(i+1)*cw-i*14;B(cx,y,cw,124,18,'#faf8f0');B(cx,y,cw,7,3,'#f7c948');T(k[0],cx+cw-18,y+44,{size:21,col:'#6b7185'});T(k[1],cx+cw-18,y+90,{size:25,w:'800',col:k[2],mw:cw-30})});
+ y+=164;
+
+ H2('خەرجی بەپێی بەش');
+ Object.keys(categories).forEach(t=>{const sm=categorySum(t),pc=total>0?sm/total:0;bar(categories[t].name+' ('+ex.filter(v=>v.type===t).length+')',money(sm)+d+' · '+Math.round(pc*100)+'٪',pc,'#e8a62a')});
+ const {items}=budgetItems();
+ if(items.length){y+=10;H2('سنووری خەرجی');items.forEach(i=>bar(i.name,money(i.spent)+' / '+money(i.limit),i.pct/100,colOf[i.lv]))}
+
+ y+=10;H2('وردەکاری خەرجییەکان');
+ const head=()=>{B(M,y,W-2*M,56,12,'#1a1d29');[['#',R-14,'right'],['بەروار',R-90,'right'],['بەش',R-290,'right'],['تێبینی',R-520,'right'],['بڕ',L+16,'left']].forEach(h=>T(h[0],h[1],y+28,{size:23,w:'700',col:'#f7c948',al:h[2]}));y+=56};
+ if(!ex.length){T('هیچ خەرجییەک بۆ ئەم مانگە تۆمار نەکراوە.',R,y+20,{size:24})}
+ else{
+  need(130);head();
+  ex.forEach((v,i)=>{
+   if(y+54>H-M-50){newPage();head()}
+   if(i%2)B(M,y,W-2*M,54,0,'#faf8f0');
+   T(i+1,R-14,y+27,{size:22});T(v.date,R-90,y+27,{size:22});
+   T(categories[v.type]?.name||'',R-290,y+27,{size:22,mw:200});
+   T(v.note||'—',R-520,y+27,{size:22,mw:360});
+   T(money(v.amount)+d,L+16,y+27,{al:'left',size:22});
+   y+=54;
+  });
+  need(70);B(M,y+6,W-2*M,58,12,'#f7c948');T('کۆی گشتی ('+ex.length+' تۆمار)',R-20,y+35,{size:25,w:'800'});T(money(total)+d,L+20,y+35,{al:'left',size:27,w:'800'});
+ }
+ pages.forEach((pc,i)=>{const g=pc.getContext('2d');g.direction='rtl';g.font=`400 20px ${F}`;g.fillStyle='#8a90a3';g.textAlign='center';g.textBaseline='middle';g.fillText('دروستکراوە بە ژمێریار · '+today()+' · '+(i+1)+'/'+pages.length,W/2,H-40)});
+ return pages;
+}
+
+function makePdf(cvs){
+ const enc=new TextEncoder(),parts=[],offs=[];let len=0;
+ const push=b=>{const u=typeof b==='string'?enc.encode(b):b;parts.push(u);len+=u.length};
+ const obj=(n,body)=>{offs[n]=len;push(n+' 0 obj\n'+body+'\nendobj\n')};
+ const n=cvs.length;
+ push('%PDF-1.4\n');
+ obj(1,'<</Type/Catalog/Pages 2 0 R>>');
+ obj(2,`<</Type/Pages/Count ${n}/Kids[${cvs.map((_,i)=>(3+3*i)+' 0 R').join(' ')}]>>`);
+ cvs.forEach((c,i)=>{
+  const jpg=Uint8Array.from(atob(c.toDataURL('image/jpeg',0.92).split(',')[1]),ch=>ch.charCodeAt(0));
+  const pg=3+3*i,ct=pg+1,im=pg+2,cs=`q 595 0 0 842 0 0 cm /I${i} Do Q`;
+  obj(pg,`<</Type/Page/Parent 2 0 R/MediaBox[0 0 595 842]/Contents ${ct} 0 R/Resources<</XObject<</I${i} ${im} 0 R>>>>>>`);
+  obj(ct,`<</Length ${cs.length}>>\nstream\n${cs}\nendstream`);
+  offs[im]=len;push(`${im} 0 obj\n<</Type/XObject/Subtype/Image/Width ${c.width}/Height ${c.height}/ColorSpace/DeviceRGB/BitsPerComponent 8/Filter/DCTDecode/Length ${jpg.length}>>\nstream\n`);push(jpg);push('\nendstream\nendobj\n');
+ });
+ const xr=len,tot=3+3*n;
+ push(`xref\n0 ${tot}\n0000000000 65535 f \n`);
+ for(let k=1;k<tot;k++)push(String(offs[k]).padStart(10,'0')+' 00000 n \n');
+ push(`trailer\n<</Size ${tot}/Root 1 0 R>>\nstartxref\n${xr}\n%%EOF`);
+ return new Blob(parts,{type:'application/pdf'});
+}
+
+async function savePdf(blob,name){
+ const file=new File([blob],name,{type:'application/pdf'});
+ try{
+  if(navigator.canShare&&navigator.canShare({files:[file]})){await navigator.share({files:[file],title:name});return}
+ }catch(e){if(e&&e.name==='AbortError')return}
+ const url=URL.createObjectURL(blob),a=document.createElement('a');
+ a.href=url;a.download=name;document.body.appendChild(a);a.click();a.remove();
+ setTimeout(()=>URL.revokeObjectURL(url),60000);
+}
+
+const doPdf=async()=>{
+ try{
+  if(document.fonts&&document.fonts.ready)await document.fonts.ready;
+  await savePdf(makePdf(pdfCanvasPages()),'khargi-'+selectedMonth()+'.pdf');
+ }catch(e){
+  console.error(e);
+  buildPrintReport();window.print();
+ }
 };
 $('exportPdfBtn').onclick=doPdf;
 $('pdfBtn').onclick=doPdf;
